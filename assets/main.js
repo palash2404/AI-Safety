@@ -47,6 +47,17 @@
   });
 })();
 
+// Event banner on the homepage: hide it once its last day has passed
+// (the site is only rebuilt when something changes, so the build can't do this alone).
+(function () {
+  var now = new Date();
+  var today = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+  document.querySelectorAll('[data-until]').forEach(function (el) {
+    var until = parseInt(el.getAttribute('data-until').replace(/-/g, ''), 10);
+    if (until && today > until) el.hidden = true;
+  });
+})();
+
 // Header shadow once the page has scrolled
 (function () {
   var header = document.querySelector('.site-header');

@@ -163,6 +163,20 @@ collections:
               - { label: End time (for calendars), name: end_time, widget: string, required: false, hint: "e.g. 19:00", pattern: ['^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Use 24-hour time like 19:00'] }
               - { label: Address (for calendars), name: location, widget: string, required: false, hint: "e.g. E1.7, Room 0.08, Saarland University" }
               - { label: Sign-up or info link, name: link, widget: string, required: false, pattern: ['^(https://|/)', 'Must start with https:// (or / for a page on this site)'] }
+              - { label: Sign-up button text, name: link_label, widget: string, required: false, hint: "e.g. Sign up on Luma. Used on the big homepage banner." }
+              - { label: Show as a big banner on the homepage until, name: feature_until, widget: datetime, type: date, format: YYYY-MM-DD, required: false, hint: "The banner sits above the Happening now cards and disappears after this day. Leave empty for a normal event." }
+              - { label: Subtitle (banner), name: subtitle, widget: string, required: false }
+              - { label: Short description (banner), name: summary, widget: text, required: false }
+              - label: Speakers (banner)
+                name: speakers
+                widget: list
+                required: false
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: Name, name: name, widget: string }
+                  - { label: Role, name: role, widget: string, required: false }
+              - { label: Poster (banner), name: poster, widget: image, required: false, media_folder: /assets/uploads/events, public_folder: /assets/uploads/events }
+              - { label: Poster description (for screen readers), name: poster_alt, widget: string, required: false }
 
       - name: team
         label: Team
