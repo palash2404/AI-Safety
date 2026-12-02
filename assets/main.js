@@ -106,3 +106,81 @@
     }, 400);
   });
 })();
+
+// Photo viewer: any link with data-lightbox opens full screen, with arrows,
+// swipe and Esc. Links still work as plain image links without JavaScript.
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('a[data-lightbox]'));
+  if (!links.length || typeof HTMLDialogElement !== 'function') return;
+
+  var box = document.createElement('dialog');
+  box.className = 'lightbox';
+  box.setAttribute('aria-label', 'Photo viewer');
+  box.innerHTML =
+    '<div class="lb-stage"><img alt=""></div>' +
+    '<div class="lb-bar"><p class="lb-caption"></p><span class="lb-count" aria-live="polite"></span></div>' +
+    '<button type="button" class="lb-btn lb-close" aria-label="Close photo viewer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+    '<button type="button" class="lb-btn lb-prev" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+    '<button type="button" class="lb-btn lb-next" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
+  document.body.appendChild(box);
+
+  var img = box.querySelector('.lb-stage img');
+  var caption = box.querySelector('.lb-caption');
+  var count = box.querySelector('.lb-count');
+  var prev = box.querySelector('.lb-prev');
+  var next = box.querySelector('.lb-next');
+  var current = 0;
+
+  function show(i) {
+    current = (i + links.length) % links.length;
+    var link = links[current];
+    img.src = link.getAttribute('href');
+    img.alt = link.getAttribute('data-caption') || '';
+    caption.textContent = link.getAttribute('data-caption') || '';
+    count.textContent = (current + 1) + ' / ' + links.length;
+    // Restart the small pop-in animation for each photo
+    img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
+    // Warm up the next photo so arrows feel instant
+    new Image().src = links[(current + 1) % links.length].getAttribute('href');
+  }
+
+  var single = links.length < 2;
+  prev.hidden = single; next.hidden = single;
+
+  links.forEach(function (link, i) {
+    link.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return; // let people open in a new tab
+      e.preventDefault();
+      show(i);
+      box.showModal();
+      document.documentElement.style.overflow = 'hidden';
+    });
+  });
+
+  box.querySelector('.lb-close').addEventListener('click', function () { box.close(); });
+  prev.addEventListener('click', function () { show(current - 1); });
+  next.addEventListener('click', function () { show(current + 1); });
+  box.addEventListener('close', function () {
+    document.documentElement.style.overflow = '';
+    if (links[current]) links[current].focus();
+  });
+  // Clicking the dark area around the photo closes the viewer
+  box.addEventListener('click', function (e) {
+    if (e.target === box || e.target.classList.contains('lb-stage')) box.close();
+  });
+  box.addEventListener('keydown', function (e) {
+    if (single) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1); }
+  });
+
+  // Swipe left and right on touch screens
+  var startX = null;
+  box.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', function (e) {
+    if (startX === null || single) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+})();

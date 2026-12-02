@@ -1,0 +1,117 @@
+---
+title: Our work
+description: What AI Safety Saarland has achieved since 2025, including research papers, a 4th place at an Apart Research sprint, alumni who started their own AI safety groups, and the researchers who have spoken at our events.
+nav: work
+permalink: /our-work/
+---
+{% assign show = site.data.showcase %}
+<main>
+  <section class="wrap updates-intro">
+    <a href="{{ '/' | relative_url }}" class="back-link">← Back to home</a>
+    <p class="eyebrow">Our work</p>
+    <h1>What we've built since 2025.</h1>
+    <p class="lede">AI Safety Saarland is run by students, and the work is done by our members: papers, research sprints, talks, and new AI safety groups in other cities. Here's what has come out of it so far.</p>
+  </section>
+
+  {% if show.stats.size > 0 %}
+  <section class="wrap work-stats" aria-label="AI Safety Saarland in numbers">
+    {% for stat in show.stats %}
+    <div class="work-stat">
+      <span class="work-stat-value">{{ stat.value | escape }}</span>
+      <span class="work-stat-label">{{ stat.label | escape }}</span>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if show.research.size > 0 %}
+  <section class="wrap work-section" id="research">
+    <div class="block-head">
+      <p class="eyebrow">Research</p>
+      <h2>Papers and projects by our members.</h2>
+    </div>
+    <div class="work-research">
+      {% for item in show.research %}
+      {% if item.title == nil or item.title == "" %}{% continue %}{% endif %}
+      <article class="project resource work-paper{% if forloop.first %} work-paper-lead{% endif %}">
+        <div class="resource-top">
+          {% if item.kind and item.kind != "" %}<span class="chip">{{ item.kind | escape }}</span>{% endif %}
+        </div>
+        <h3>{% if item.url and item.url != "" %}<a href="{{ item.url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.title | escape }}<span class="resource-ext" aria-label="(opens in a new tab)"> ↗</span></a>{% else %}{{ item.title | escape }}{% endif %}</h3>
+        {% if item.people and item.people != "" %}<p class="work-people">{{ item.people | escape }}</p>{% endif %}
+        {% if item.description and item.description != "" %}<p>{{ item.description | escape }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if show.alumni.size > 0 %}
+  <section class="wrap work-section" id="alumni">
+    <div class="block-head">
+      <p class="eyebrow">Alumni</p>
+      <h2>Where our people went next.</h2>
+    </div>
+    <div class="work-alumni">
+      {% for person in show.alumni %}
+      {% if person.name == nil or person.name == "" %}{% continue %}{% endif %}
+      {% assign parts = person.name | split: " " %}
+      <article class="work-alum">
+        <span class="work-alum-mark" aria-hidden="true">{% if person.name contains "participant" %}✦{% else %}{{ parts.first | slice: 0 | upcase }}{% if parts.size > 1 %}{{ parts.last | slice: 0 | upcase }}{% endif %}{% endif %}</span>
+        <div>
+          <h3>{{ person.name | escape }}</h3>
+          <p>{{ person.story | escape }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if show.training.size > 0 %}
+  <section class="wrap work-section" id="team-training">
+    <div class="block-head">
+      <p class="eyebrow">Our team</p>
+      <h2>Organisers who keep learning.</h2>
+    </div>
+    <div class="work-alumni">
+      {% for person in show.training %}
+      {% if person.name == nil or person.name == "" %}{% continue %}{% endif %}
+      {% assign parts = person.name | split: " " %}
+      <article class="work-alum">
+        <span class="work-alum-mark" aria-hidden="true">{{ parts.first | slice: 0 | upcase }}{% if parts.size > 1 %}{{ parts.last | slice: 0 | upcase }}{% endif %}</span>
+        <div>
+          <h3>{% if person.link and person.link != "" %}<a href="{{ person.link | escape }}" target="_blank" rel="noopener noreferrer">{{ person.name | escape }}<span class="work-li" aria-label="(LinkedIn, opens in a new tab)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="10.5" x2="8" y2="17"/><circle cx="8" cy="7.3" r="0.6"/><path d="M12 17v-6.5M12 13.5c0-2 1.3-3 2.8-3s2.2 1 2.2 3V17"/></svg></span></a>{% else %}{{ person.name | escape }}{% endif %}</h3>
+          {% if person.role and person.role != "" %}<p class="work-role">{{ person.role | escape }}</p>{% endif %}
+          <p>{{ person.did | escape }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if show.speakers.size > 0 %}
+  <section class="wrap work-section" id="speakers">
+    <div class="block-head">
+      <p class="eyebrow">Speakers</p>
+      <h2>Researchers who have spoken at our events.</h2>
+    </div>
+    <ul class="work-speakers">
+      {% for s in show.speakers %}{% if s.name == nil or s.name == "" %}{% continue %}{% endif %}
+      <li><span class="work-speaker-name">{{ s.name | escape }}</span>{% if s.from and s.from != "" %}<span class="work-speaker-from">{{ s.from | escape }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section class="wrap work-section work-last">
+    <div class="share-box">
+      <div>
+        <p class="share-title">See every event we've hosted.</p>
+        <p>Photos and recaps from our talks, hackathons and research sprints.</p>
+      </div>
+      <a href="{{ '/updates.html' | relative_url }}#recaps" class="btn btn-primary btn-lg">Browse event recaps</a>
+    </div>
+  </section>
+</main>

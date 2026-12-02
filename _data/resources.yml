@@ -1,0 +1,182 @@
+# Resources page (/resources/) — edit in the editor at /admin (Site content → Resources).
+# Each section is a group of links. "kind" is the small label on each card.
+sections:
+  - title: Start here
+    id: start
+    intro: New to AI safety? These are the best first steps. You don't need a technical background for any of them.
+    items:
+      - title: "Preventing an AI-related catastrophe"
+        url: https://80000hours.org/problem-profiles/artificial-intelligence/
+        kind: Article
+        source: 80,000 Hours
+        description: A long but readable explanation of why advanced AI could go badly wrong, and what people are doing about it.
+      - title: AI Safety Atlas
+        url: https://ai-safety-atlas.com/
+        kind: Textbook
+        source: AI Safety Atlas
+        description: A free online textbook that covers the whole field, from capabilities and risks to alignment, governance and evaluations.
+      - title: Robert Miles AI Safety
+        url: https://www.youtube.com/@RobertMilesAI
+        kind: Videos
+        source: YouTube
+        description: Short, clear videos on the core problems in AI safety. A great place to start if you prefer watching to reading.
+      - title: AI 2027
+        url: https://ai-2027.com/
+        kind: Scenario
+        source: AI Futures Project
+        description: A detailed, concrete scenario of how the next few years of AI progress could unfold. Good for discussion.
+
+  - title: Courses and programs
+    id: courses
+    intro: Structured ways to learn, from free online courses to full-time bootcamps. Several of our organizers have taken these.
+    items:
+      - title: AGI Strategy and Technical AI Safety courses
+        url: https://bluedot.org/
+        kind: Course
+        source: BlueDot Impact
+        description: Free online courses with small discussion groups. Members of our team have completed both.
+      - title: ARENA
+        url: https://www.arena.education/
+        kind: Curriculum
+        source: ARENA
+        description: Hands-on exercises for technical AI safety, from transformers and interpretability to reinforcement learning. The materials are free.
+      - title: ML4Good
+        url: https://www.ml4good.org/
+        kind: Bootcamp
+        source: ML4Good
+        description: Intensive in-person bootcamps on AI safety. Several of our organizers are alumni.
+      - title: MATS
+        url: https://www.matsprogram.org/
+        kind: Research program
+        source: MATS
+        description: A research program that pairs emerging researchers with mentors in AI alignment, governance and security.
+      - title: Our Introductory Fellowship
+        url: /introductory-fellowship/
+        kind: Fellowship
+        source: AI Safety Saarland
+        description: Our own small-group course in Saarbrücken. No background needed.
+      - title: Our reading groups
+        url: /reading-groups/
+        kind: Reading group
+        source: AI Safety Saarland
+        description: Weekly AI Safety and AI Security reading groups on campus. Just drop by.
+
+  - title: Watch and listen
+    id: watch
+    intro: Videos and podcasts for your commute.
+    items:
+      - title: "Neural networks series"
+        url: https://www.youtube.com/@3blue1brown
+        kind: Videos
+        source: 3Blue1Brown
+        description: Beautiful visual explanations of how neural networks and transformers actually work.
+      - title: AXRP, the AI X-risk Research Podcast
+        url: https://axrp.net/
+        kind: Podcast
+        source: Daniel Filan
+        description: Long interviews with researchers about their AI safety papers.
+      - title: The 80,000 Hours Podcast
+        url: https://80000hours.org/podcast/
+        kind: Podcast
+        source: 80,000 Hours
+        description: In-depth conversations about the world's most pressing problems, with many episodes on AI.
+
+  - title: Read and keep up
+    id: read
+    intro: Where the field discusses new ideas, and newsletters that save you the scrolling.
+    items:
+      - title: AI Safety Newsletter
+        url: https://newsletter.safe.ai/
+        kind: Newsletter
+        source: Center for AI Safety
+        description: Regular round-ups of AI safety news, research and policy.
+      - title: Import AI
+        url: https://jack-clark.net/
+        kind: Newsletter
+        source: Jack Clark
+        description: A weekly newsletter on AI research and what it means for the world.
+      - title: International AI Safety Report
+        url: https://internationalaisafetyreport.org/
+        kind: Report
+        source: International AI Safety Report
+        description: The scientific evidence on the capabilities and risks of advanced AI, written by experts from around the world.
+      - title: AI Alignment Forum
+        url: https://www.alignmentforum.org/
+        kind: Forum
+        source: AI Alignment Forum
+        description: Where many alignment researchers post and discuss their work.
+      - title: Transformer Circuits
+        url: https://transformer-circuits.pub/
+        kind: Research
+        source: Anthropic
+        description: In-depth interpretability research on how language models work inside.
+
+  - title: AI security and governance
+    id: security
+    intro: Protecting AI systems from attackers, and the rules being written for them.
+    items:
+      - title: "Securing AI Model Weights"
+        url: https://www.rand.org/pubs/research_reports/RRA2849-1.html
+        kind: Report
+        source: RAND
+        description: A playbook for keeping frontier model weights from being stolen. We read it in our AI Security Reading Group.
+      - title: EU Artificial Intelligence Act
+        url: https://artificialintelligenceact.eu/
+        kind: Policy
+        source: artificialintelligenceact.eu
+        description: The full text of the EU AI Act with summaries and explainers. Useful for understanding the rules now being phased in.
+      - title: AI Security Institute
+        url: https://www.aisi.gov.uk/
+        kind: Institute
+        source: UK Government
+        description: The UK's government institute for testing advanced AI and researching its risks.
+      - title: Statement on AI Risk
+        url: https://safe.ai/work/statement-on-ai-risk
+        kind: Statement
+        source: Center for AI Safety
+        description: A one-sentence statement on the risk of extinction from AI, signed by hundreds of AI researchers and leaders.
+
+  - title: Research by our members
+    id: community
+    intro: Papers and projects by people from AI Safety Saarland are collected on our Our work page.
+    items:
+      - title: "Safe for Whom? Rethinking How We Evaluate the Safety of LLMs for Real Users"
+        url: https://arxiv.org/abs/2512.10687
+        kind: Paper
+        source: IASEAI '26
+        description: How safe chatbot advice on money and health really is depends on who is asking. By our founder Manon Kempermann and lead Mahalakshmi Raveenthiran, with co-authors.
+      - title: See all our work
+        url: /our-work/
+        kind: Showcase
+        source: AI Safety Saarland
+        description: More papers, a 4th place at an Apart Research sprint, and where our alumni went next.
+
+  - title: Get involved
+    id: involved
+    intro: Ready to do more? Find events, communities and jobs.
+    items:
+      - title: Apart Research sprints
+        url: https://apartresearch.com/
+        kind: Hackathons
+        source: Apart Research
+        description: Weekend research sprints on AI safety topics. We often host a local hub in Saarbrücken, so watch our events.
+      - title: AISafety.com
+        url: https://www.aisafety.com/
+        kind: Directory
+        source: AISafety.com
+        description: A map of the field, with courses, events, communities, funding and jobs in one place.
+      - title: 80,000 Hours job board
+        url: https://jobs.80000hours.org/
+        kind: Jobs
+        source: 80,000 Hours
+        description: Jobs and internships in AI safety, policy and related areas.
+      - title: CISPA Helmholtz Center for Information Security
+        url: https://cispa.de/
+        kind: Research in Saarbrücken
+        source: CISPA
+        description: One of the world's leading security research centres, a short walk from campus. Many of our speakers work here.
+      - title: German Research Center for Artificial Intelligence (DFKI)
+        url: https://www.dfki.de/
+        kind: Research in Saarbrücken
+        source: DFKI
+        description: Germany's largest AI research centre, with a site on our campus.

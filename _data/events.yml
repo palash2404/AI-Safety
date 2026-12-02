@@ -3,23 +3,6 @@
 # Events with a start and end time also go into the calendar file (/calendar.ics)
 # that people can add to their own calendar.
 upcoming:
-  - title: "Let's Talk About: Who's Really in Control?"
-    date: 2026-11-26
-    start_time: "15:00"
-    end_time: "18:00"
-    location: Building E1.3, Room HS003, Saarland University
-    details: Thursday, 15:00–18:00 · E1.3, Room HS003 · panel discussion and Q&A in English
-    link: "https://luma.com/j23qil3t"
-    feature_until: 2026-11-26
-    subtitle: Alignment, Security and Oversight of AI Agents
-    summary: A panel discussion and Q&A on alignment, security and oversight of AI agents. The main talks and panel run from 15:00 to 16:45, followed by general networking.
-    speakers:
-      - { name: Marius Mosbach, role: Professor and Scientific Director }
-      - { name: Sarah Sterz, role: Researcher and Lecturer }
-      - { name: Prof. Dr. Roland Aydin, role: Professor and Scientific Director }
-    poster: /assets/uploads/events/whos-really-in-control-poster.jpg
-    poster_alt: "Event poster: Let's Talk About: Who's Really in Control? Alignment, security and oversight of AI agents, with Marius Mosbach, Sarah Sterz and Prof. Dr. Roland Aydin. Thursday 26 November 2026, 15:00 to 18:00, Saarland University, Building E1.3, Room HS003."
-    link_label: Sign up on Luma
   - title: AI Security Reading Group
     date: 2026-11-16
     weekly: true

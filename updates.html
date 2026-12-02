@@ -53,18 +53,35 @@ nav: updates
       <p class="eyebrow eyebrow-light">Event recaps</p>
       <h2>What we've hosted.</h2>
     </div>
+    {% assign all_recaps = site.recaps | sort: "date" | reverse %}
+    {% capture strip %}{% for recap in all_recaps %}{% if recap.photo and recap.photo != "" %}<a class="moment" href="{{ recap.url | relative_url }}" tabindex="-1"><img src="{{ recap.photo | relative_url | escape }}" alt="" loading="lazy"><span>{{ recap.title | escape }}</span></a>{% endif %}{% for item in recap.gallery limit: 2 %}{% if item.image %}<a class="moment" href="{{ recap.url | relative_url }}" tabindex="-1"><img src="{{ item.image | relative_url | escape }}" alt="" loading="lazy"><span>{{ recap.title | escape }}</span></a>{% endif %}{% endfor %}{% endfor %}{% endcapture %}
+    {% assign strip_size = strip | strip | size %}
+    {% if strip_size > 0 %}
+    <div class="moments" aria-hidden="true">
+      <div class="moments-track">{{ strip }}{{ strip }}</div>
+    </div>
+    {% endif %}
     {% assign recaps = site.recaps | sort: "date" | reverse %}
     {% if recaps.size > 0 %}
     <div class="recap-grid">
       {% for recap in recaps %}
       {% assign has_page = recap.content | strip_html | strip | size %}
       <article class="recap">
+        {% assign stack = recap.gallery | where_exp: "item", "item.image" %}
+        {% assign count = stack.size %}{% if recap.photo and recap.photo != "" %}{% assign count = count | plus: 1 %}{% endif %}
+        <div class="recap-photo-wrap{% if stack.size > 0 and recap.photo and recap.photo != "" %} has-stack{% endif %}">
+        {% if stack.size > 0 and recap.photo and recap.photo != "" %}{% for item in stack limit: 2 %}<img class="stack-layer stack-{{ forloop.index }}" src="{{ item.image | relative_url | escape }}" alt="" loading="lazy">{% endfor %}{% endif %}
         <div class="recap-photo">
           {% if recap.photo and recap.photo != "" %}
-          <img src="{{ recap.photo | relative_url | escape }}" alt="{{ recap.title | escape }}" loading="lazy">
+          <img src="{{ recap.photo | relative_url | escape }}" alt="{% if recap.photo_alt and recap.photo_alt != "" %}{{ recap.photo_alt | escape }}{% else %}{{ recap.title | escape }}{% endif %}" loading="lazy">
           {% else %}
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>
+          <div class="recap-cover">
+            <span class="recap-cover-icon" aria-hidden="true">{% case recap.type %}{% when "Reading group" %}<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg>{% when "Hackathon" %}<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M9 9l-2 1.5L9 12M15 9l2 1.5L15 12"/></svg>{% else %}<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>{% endcase %}</span>
+            <span class="recap-cover-text"><span class="recap-cover-kind">{{ recap.type | default: "Event" | escape }}</span><span class="recap-cover-note">{% if recap.cover_note and recap.cover_note != "" %}{{ recap.cover_note | escape }}{% else %}{{ recap.date | date: "%B %Y" }}{% endif %}</span></span>
+          </div>
           {% endif %}
+        </div>
+        {% if count > 1 %}<span class="photo-count"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="15" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>{{ count }} photos</span>{% endif %}
         </div>
         <div class="recap-meta">{% if recap.type and recap.type != "" %}<span class="chip chip-light">{{ recap.type | escape }}</span>{% endif %}<span>{{ recap.date | date: "%-d %B %Y" }}</span></div>
         <h3>{% if has_page > 0 %}<a href="{{ recap.url | relative_url }}">{{ recap.title | escape }}</a>{% else %}{{ recap.title | escape }}{% endif %}</h3>
