@@ -1,41 +1,101 @@
 ---
 title: Resources
-description: Hand-picked courses, videos, podcasts, newsletters and research for learning about AI safety and AI security, chosen by AI Safety Saarland.
+description: Hand-picked videos, courses, podcasts, newsletters and research for learning about AI safety and AI security, chosen by AI Safety Saarland.
 nav: resources
 permalink: /resources/
 ---
+{% assign res = site.data.resources %}
+{% assign sections = res.sections %}
+{% assign play_icon = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>' %}
 <main>
-  <section class="wrap updates-intro">
+  <section class="wrap updates-intro resources-intro">
     <a href="{{ '/' | relative_url }}" class="back-link">← Back to home</a>
     <p class="eyebrow">Resources</p>
     <h1>Learn about AI safety.</h1>
-    <p class="lede">Our favourite courses, videos, podcasts and reading, from your first introduction to research and jobs. Almost all of it is free.</p>
-    {% assign sections = site.data.resources.sections %}
-    {% if sections.size > 0 %}
-    <nav class="resource-jump" aria-label="Sections on this page">
-      {% for section in sections %}{% if section.items.size > 0 %}<a href="#{{ section.id | default: section.title | slugify }}">{{ section.title | escape }}</a>{% endif %}{% endfor %}
-    </nav>
-    {% endif %}
+    <p class="lede">Our favourite videos, courses, podcasts and reading, from your first introduction to research and jobs. Almost all of it is free.</p>
   </section>
+
+  {% assign fv = res.featured_video %}
+  {% if fv and fv.id %}
+  <section class="wrap feature-video" aria-labelledby="feature-video-title">
+    <div class="video-frame video-frame-lg" data-video="{{ fv.id | escape }}" data-title="{{ fv.title | escape }}">
+      <button type="button" class="video-play" aria-label="Play video: {{ fv.title | escape }}">
+        <img src="{{ '/assets/uploads/resources/videos/' | append: fv.id | append: '.jpg' | relative_url }}" alt="" width="960" height="540">
+        <span class="video-play-icon">{{ play_icon }}</span>
+        {% if fv.length %}<span class="video-length">{{ fv.length | escape }}</span>{% endif %}
+      </button>
+    </div>
+    <div class="feature-video-text">
+      <p class="eyebrow">Start with this</p>
+      <h2 id="feature-video-title">{{ fv.title | escape }}</h2>
+      <p class="feature-video-channel">{{ fv.channel | escape }}{% if fv.length %} · {{ fv.length | escape }}{% endif %}</p>
+      {% if fv.description %}<p class="feature-video-desc">{{ fv.description | escape }}</p>{% endif %}
+      <p class="video-note">Videos play from YouTube. Nothing loads from YouTube until you press play.</p>
+    </div>
+  </section>
+  {% endif %}
+
+  <nav class="wrap resource-jump" aria-label="Sections on this page">
+    {% if res.videos.size > 0 %}<a href="#watch">Videos</a>{% endif %}
+    {% for section in sections %}{% if section.items.size > 0 %}<a href="#{{ section.id | default: section.title | slugify }}">{{ section.title | escape }}</a>{% endif %}{% endfor %}
+  </nav>
+
+  {% if res.videos.size > 0 %}
+  <section class="wrap resource-section" id="watch">
+    <div class="rail-head">
+      <div class="block-head">
+        <h2>Videos</h2>
+        <p class="resource-intro">Explainers on why AI safety matters and how today's models work, from short animations to hour-long talks.</p>
+      </div>
+      <div class="rail-nav" aria-hidden="false"><button type="button" class="rail-btn" data-dir="-1" aria-label="Scroll back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="rail-btn" data-dir="1" aria-label="Scroll forward"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+    <div class="rail video-grid" tabindex="0" role="region" aria-label="Videos, scrolls sideways">
+      {% for v in res.videos %}{% if v.id == nil or v.id == "" %}{% continue %}{% endif %}
+      <article class="video-card">
+        <div class="video-frame" data-video="{{ v.id | escape }}" data-title="{{ v.title | escape }}">
+          <button type="button" class="video-play" aria-label="Play video: {{ v.title | escape }}">
+            <img src="{{ '/assets/uploads/resources/videos/' | append: v.id | append: '.jpg' | relative_url }}" alt="" width="960" height="540" loading="lazy">
+            <span class="video-play-icon">{{ play_icon }}</span>
+            {% if v.length %}<span class="video-length">{{ v.length | escape }}</span>{% endif %}
+          </button>
+        </div>
+        <h3>{{ v.title | escape }}</h3>
+        <p class="video-channel">{{ v.channel | escape }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 
   {% for section in sections %}
   {% if section.items.size == 0 %}{% continue %}{% endif %}
+  {% assign tone = forloop.index0 | modulo: 4 %}
   <section class="wrap resource-section" id="{{ section.id | default: section.title | slugify }}">
-    <div class="block-head">
-      <h2>{{ section.title | escape }}</h2>
-      {% if section.intro and section.intro != "" %}<p class="resource-intro">{{ section.intro | escape }}</p>{% endif %}
+    <div class="rail-head">
+      <div class="block-head">
+        <h2>{{ section.title | escape }}</h2>
+        {% if section.intro and section.intro != "" %}<p class="resource-intro">{{ section.intro | escape }}</p>{% endif %}
+      </div>
+      <div class="rail-nav" aria-hidden="false"><button type="button" class="rail-btn" data-dir="-1" aria-label="Scroll back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="rail-btn" data-dir="1" aria-label="Scroll forward"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
-    <div class="resource-grid">
+    <div class="rail resource-grid" tabindex="0" role="region" aria-label="{{ section.title | escape }}, scrolls sideways">
       {% for item in section.items %}
       {% if item.title == nil or item.title == "" %}{% continue %}{% endif %}
       {% assign first = item.url | slice: 0 %}
       {% assign internal = false %}{% if first == "/" %}{% assign internal = true %}{% endif %}
-      <article class="project resource">
+      {% if internal %}{% assign domain = "ais-saarland.org" %}{% else %}{% assign domain = item.url | remove: "https://" | remove: "http://" | split: "/" | first | remove: "www." %}{% endif %}
+      {% assign mark = item.source | default: item.title %}
+      {% capture href %}{% if internal %}{{ item.url | relative_url }}{% else %}{{ item.url }}{% endif %}{% endcapture %}
+      <article class="project resource resource-has-preview">
+        {% if item.url and item.url != "" %}<a class="resource-preview tone-{{ tone }}" href="{{ href | escape }}"{% unless internal %} target="_blank" rel="noopener noreferrer"{% endunless %} tabindex="-1" aria-hidden="true">{% else %}<div class="resource-preview tone-{{ tone }}" aria-hidden="true">{% endif %}
+          <span class="preview-mark">{{ mark | escape }}</span>
+          <span class="preview-bar"><span class="preview-dots"><i></i><i></i><i></i></span><span class="preview-domain">{{ domain | default: "ais-saarland.org" }}</span></span>
+        {% if item.url and item.url != "" %}</a>{% else %}</div>{% endif %}
         <div class="resource-top">
           {% if item.kind and item.kind != "" %}<span class="chip">{{ item.kind | escape }}</span>{% endif %}
           {% if item.source and item.source != "" %}<span class="resource-source">{{ item.source | escape }}</span>{% endif %}
         </div>
-        <h3>{% if item.url and item.url != "" %}<a href="{% if internal %}{{ item.url | relative_url | escape }}{% else %}{{ item.url | escape }}{% endif %}"{% unless internal %} target="_blank" rel="noopener noreferrer"{% endunless %}>{{ item.title | escape }}{% unless internal %}<span class="resource-ext" aria-label="(opens in a new tab)"> ↗</span>{% endunless %}</a>{% else %}{{ item.title | escape }}{% endif %}</h3>
+        <h3>{% if item.url and item.url != "" %}<a href="{{ href | escape }}"{% unless internal %} target="_blank" rel="noopener noreferrer"{% endunless %}>{{ item.title | escape }}{% unless internal %}<span class="resource-ext" aria-label="(opens in a new tab)"> ↗</span>{% endunless %}</a>{% else %}{{ item.title | escape }}{% endif %}</h3>
         {% if item.description and item.description != "" %}<p>{{ item.description | escape }}</p>{% endif %}
       </article>
       {% endfor %}
@@ -47,7 +107,7 @@ permalink: /resources/
     <div class="share-box">
       <div>
         <p class="share-title">Know something that belongs here?</p>
-        <p>Send us a course, video or article you found helpful and we'll add it.</p>
+        <p>Send us a video, course or article you found helpful and we'll add it.</p>
       </div>
       <a href="mailto:{{ site.email }}?subject=Resource%20suggestion%20for%20the%20website" class="btn btn-primary btn-lg">Suggest a resource</a>
     </div>

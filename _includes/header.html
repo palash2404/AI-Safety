@@ -10,11 +10,33 @@
     </button>
 
     <nav class="site-nav" id="site-nav" aria-label="Main">
-      <a href="{{ '/programs/' | relative_url }}"{% if page.nav == 'programs' %} aria-current="page"{% endif %}>Programs</a>
+      {% assign p = site.data.programs %}
+      <div class="nav-group">
+        <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="nav-programs"{% if page.nav == 'programs' %} data-current="true"{% endif %}>Programs <svg class="nav-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-menu" id="nav-programs">
+          {% if p.introductory.live %}<a href="{{ '/introductory-fellowship/' | relative_url }}"{% if page.program == 'introductory' %} aria-current="page"{% endif %}><span class="nav-item-title">Introductory Fellowship</span><span class="nav-item-desc">Learn the core ideas in a small group</span></a>{% endif %}
+          {% if p.reading.live %}<a href="{{ '/reading-groups/' | relative_url }}"{% if page.program == 'reading' %} aria-current="page"{% endif %}><span class="nav-item-title">Reading Groups</span><span class="nav-item-desc">Weekly AI Safety and AI Security sessions</span></a>{% endif %}
+          {% if p.bootcamp.live %}<a href="{{ '/bootcamp/' | relative_url }}"{% if page.program == 'bootcamp' %} aria-current="page"{% endif %}><span class="nav-item-title">Bootcamp</span><span class="nav-item-desc">One hands-on weekend</span></a>{% endif %}
+          {% if p.advanced.live %}<a href="{{ '/advanced-fellowship/' | relative_url }}"{% if page.program == 'advanced' %} aria-current="page"{% endif %}><span class="nav-item-title">Advanced Fellowship</span><span class="nav-item-desc">Go deeper into technical safety</span></a>{% endif %}
+          <a href="{{ '/programs/' | relative_url }}" class="nav-menu-all"{% if page.url == '/programs/' %} aria-current="page"{% endif %}>All programs <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="nav-events"{% if page.nav == 'updates' %} data-current="true"{% endif %}>Events <svg class="nav-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-menu" id="nav-events">
+          <a href="{{ '/' | relative_url }}#events"><span class="nav-item-title">Upcoming events</span><span class="nav-item-desc">Talks, reading groups and sprints coming up</span></a>
+          <a href="{{ '/updates.html' | relative_url }}#recaps"{% if page.nav == 'updates' %} aria-current="page"{% endif %}><span class="nav-item-title">Past events and photos</span><span class="nav-item-desc">Recaps of everything we've hosted</span></a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="nav-about"{% if page.nav == 'work' or page.nav == 'team' %} data-current="true"{% endif %}>About <svg class="nav-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="nav-menu" id="nav-about">
+          <a href="{{ '/our-work/' | relative_url }}"{% if page.nav == 'work' %} aria-current="page"{% endif %}><span class="nav-item-title">Our work</span><span class="nav-item-desc">Papers, achievements and alumni</span></a>
+          <a href="{{ '/team.html' | relative_url }}"{% if page.nav == 'team' %} aria-current="page"{% endif %}><span class="nav-item-title">Team</span><span class="nav-item-desc">The students behind AI Safety Saarland</span></a>
+          <a href="{{ '/updates.html' | relative_url }}#contributors"><span class="nav-item-title">Contributors and projects</span><span class="nav-item-desc">Who helped, and what members work on</span></a>
+        </div>
+      </div>
       {% if site.ai_security_live %}<a href="{{ '/ai-security/' | relative_url }}"{% if page.nav == 'security' %} aria-current="page"{% endif %}>AI Security</a>{% endif %}
-      <a href="{{ '/' | relative_url }}#events">Events</a>
-      <a href="{{ '/updates.html' | relative_url }}"{% if page.nav == 'updates' %} aria-current="page"{% endif %}>Updates</a>
-      <a href="{{ '/our-work/' | relative_url }}"{% if page.nav == 'work' %} aria-current="page"{% endif %}>Our work</a>
       <a href="{{ '/resources/' | relative_url }}"{% if page.nav == 'resources' %} aria-current="page"{% endif %}>Resources</a>
       <a href="{{ site.whatsapp }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-join">Join our community</a>
       <div class="nav-social">

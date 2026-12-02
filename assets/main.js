@@ -184,3 +184,97 @@
     startX = null;
   });
 })();
+
+// Header dropdowns (Programs, Events, About). On wide screens they open on
+// click or hover; in the phone menu they are always shown as sections.
+(function () {
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.nav-group'));
+  if (!groups.length) return;
+  var wide = window.matchMedia('(min-width: 861px)');
+  var hoverable = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  function setOpen(group, open) {
+    group.classList.toggle('open', open);
+    group.querySelector('.nav-trigger').setAttribute('aria-expanded', String(open));
+  }
+  function closeAll(except) { groups.forEach(function (g) { if (g !== except) setOpen(g, false); }); }
+
+  groups.forEach(function (group) {
+    var trigger = group.querySelector('.nav-trigger');
+    var timer;
+    trigger.addEventListener('click', function () {
+      if (!wide.matches) return;
+      var open = !group.classList.contains('open');
+      closeAll(group); setOpen(group, open);
+    });
+    group.addEventListener('mouseenter', function () {
+      if (!wide.matches || !hoverable.matches) return;
+      clearTimeout(timer); closeAll(group); setOpen(group, true);
+    });
+    group.addEventListener('mouseleave', function () {
+      if (!wide.matches || !hoverable.matches) return;
+      timer = setTimeout(function () { setOpen(group, false); }, 160);
+    });
+    group.addEventListener('focusout', function (e) {
+      if (wide.matches && !group.contains(e.relatedTarget)) setOpen(group, false);
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var open = groups.filter(function (g) { return g.classList.contains('open'); })[0];
+    if (open) { setOpen(open, false); open.querySelector('.nav-trigger').focus(); }
+  });
+  document.addEventListener('pointerdown', function (e) {
+    groups.forEach(function (g) { if (!g.contains(e.target)) setOpen(g, false); });
+  });
+})();
+
+// Videos on the Resources page: we show our own thumbnail first and only load
+// the YouTube player (privacy-enhanced mode) when someone presses play.
+(function () {
+  document.querySelectorAll('.video-frame[data-video]').forEach(function (frame) {
+    var button = frame.querySelector('.video-play');
+    if (!button) return;
+    button.addEventListener('click', function () {
+      var id = frame.getAttribute('data-video');
+      if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return;
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      iframe.title = frame.getAttribute('data-title') || 'YouTube video';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allowFullscreen = true;
+      frame.replaceChild(iframe, button);
+      iframe.focus();
+    });
+  });
+})();
+
+// Sideways-scrolling rows on the Resources page: arrow buttons and the
+// fade on the right edge, which disappears once the end is reached.
+(function () {
+  document.querySelectorAll('.resource-section').forEach(function (section) {
+    var rail = section.querySelector('.rail');
+    if (!rail) return;
+    var prev = section.querySelector('.rail-btn[data-dir="-1"]');
+    var next = section.querySelector('.rail-btn[data-dir="1"]');
+    function update() {
+      var max = rail.scrollWidth - rail.clientWidth - 2;
+      rail.classList.toggle('at-end', rail.scrollLeft >= max);
+      if (prev) prev.disabled = rail.scrollLeft <= 2;
+      if (next) next.disabled = rail.scrollLeft >= max;
+      var nav = section.querySelector('.rail-nav');
+      if (nav) nav.hidden = max <= 0;
+    }
+    [prev, next].forEach(function (btn) {
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var dir = parseInt(btn.getAttribute('data-dir'), 10);
+        rail.scrollBy({ left: dir * rail.clientWidth * 0.9, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      });
+    });
+    rail.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+})();
