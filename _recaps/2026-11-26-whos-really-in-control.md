@@ -10,7 +10,6 @@ gallery:
   - { image: /assets/uploads/events/2026-11-whos-really-in-control/2-aydin-hands.jpg, alt: "Prof. Dr. Roland Aydin comparing humans, lions and polar bears with RL-trained agents." }
   - { image: /assets/uploads/events/2026-11-whos-really-in-control/5-logit-lens.jpg, alt: "Marius Mosbach explaining how the logit lens can be used to interpret vision-language models." }
   - { image: /assets/uploads/events/2026-11-whos-really-in-control/4-sterz-framework.jpg, alt: "Sarah Sterz presenting a framework for effective human intervention in AI systems." }
-  - { image: /assets/uploads/events/whos-really-in-control-poster.jpg, alt: "Event poster: Let's Talk About: Who's Really in Control?" }
 ---
 As AI agents take on more autonomy and real-world responsibility, it matters more and more that they are aligned, secure and properly overseen. This afternoon in E1 3, HS003 brought three perspectives on that question.
 

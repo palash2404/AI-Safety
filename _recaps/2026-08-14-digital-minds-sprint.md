@@ -3,12 +3,15 @@ title: "Digital Minds Research Sprint: Saarbrücken hub"
 date: 2026-08-14
 type: Hackathon
 partner: "Apart Research"
+partner_logo: /assets/uploads/partners/apart-research.png
 photo: /assets/uploads/events/2026-08-digital-minds-sprint/1-pizza.jpg
 photo_alt: "Participants chatting over pizza, with the hackathon flipchart in the background."
 summary: For a weekend we were the in-person Saarbrücken hub of Apart Research's Digital Minds Research Sprint, on the empirical foundations of AI welfare. A team from our hub placed 4th worldwide.
 gallery:
   - { image: /assets/uploads/events/2026-08-digital-minds-sprint/2-teams.jpg, alt: "Teams working on laptops at shared tables." }
-  - { image: /assets/uploads/events/2026-08-digital-minds-sprint/3-room.jpg, alt: "The sprint room, with the flipchart plan and participants at work." }
+  - { image: /assets/uploads/events/2026-08-digital-minds-sprint/3-room.jpg, alt: "The sprint room, with the flipchart plan." }
+  - { image: /assets/uploads/events/2026-08-digital-minds-sprint/4-work.jpg, alt: "Participants at work during the sprint." }
+  - { image: /assets/uploads/events/2026-08-digital-minds-sprint/5-work2.jpg, alt: "Teams discussing their projects." }
 ---
 Frontier models express values, report internal states and act as if they have interests. But we have no reliable way to tell a genuine preference from a character the model is playing. Apart Research ran this global sprint with the NYU Center for Mind, Ethics & Policy and Eleos AI Research to start building the experiments needed to tell the difference.
 
