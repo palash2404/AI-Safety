@@ -9,6 +9,5 @@ photo_alt: "The sprint room in building E1 7, with snacks on a side table and th
 summary: For three days we hosted the Saarbrücken hub of Apart Research's AI x Epistemics sprint, on how AI affects the way people find, judge and share knowledge.
 gallery:
   - { image: /assets/uploads/events/2026-11-aixepistemics-sprint/2-hacking.jpg, alt: "A participant working on a laptop during the sprint." }
-  - { image: /assets/uploads/events/2026-11-aixepistemics-sprint/poster.jpg, alt: "Event poster: Apart Research x AI Safety Saarland, AI x Epistemics Research Sprint, 13 to 15 November." }
 ---
 The sprint ran from 13 to 15 November, with teams around the world working on AI and epistemics. Our hub was in Room 0.08 of building E1 7, open from morning to evening each day, with snacks and drinks for everyone working on site.
