@@ -1,5 +1,27 @@
 # Resources page (/resources/) — edit in the editor at /admin (Site content → Resources).
 # Each section is a group of links. "kind" is the small label on each card.
+# The video shown large at the top of the page, then a grid of more videos.
+# "id" is the YouTube video id (the part after watch?v= or youtu.be/).
+# Thumbnails are stored on our own site in assets/uploads/resources/videos/<id>.jpg,
+# so nothing loads from YouTube until someone presses play.
+featured_video:
+  id: ujkD4SxPKOI
+  title: "AI Just Crossed the Terrifying Line - Now What?"
+  channel: Kurzgesagt – In a Nutshell
+  length: "21:44"
+  description: Not sure where to start? Watch this first, then dive into the list below.
+
+videos:
+  - { id: 5KVDDfAkRgc, title: "We're Not Ready for Superintelligence", channel: AI In Context, length: "34:11" }
+  - { id: xFYUo0ZmK-A, title: "This might be the worst AI warning we get.", channel: AI In Context, length: "33:14" }
+  - { id: fa8k8IQ1_X0, title: "A.I. – Humanity's Final Invention?", channel: Kurzgesagt – In a Nutshell, length: "16:43" }
+  - { id: pYXy-A4siMw, title: "Intro to AI Safety, Remastered", channel: Robert Miles AI Safety, length: "18:05" }
+  - { id: 9i1WlcCudpU, title: "10 Reasons to Ignore AI Safety", channel: Robert Miles AI Safety, length: "16:29" }
+  - { id: gpBqw2sTD08, title: "The Hidden Complexity of Wishes", channel: Rational Animations, length: "11:28" }
+  - { id: K8p8_VlFHUk, title: "Goal Misgeneralization: How a Tiny Change Could End Everything", channel: Rational Animations, length: "11:44" }
+  - { id: LPZh9BOjkQs, title: "Large Language Models explained briefly", channel: 3Blue1Brown, length: "7:58" }
+  - { id: zjkBMFhNj_g, title: "Intro to Large Language Models", channel: Andrej Karpathy, length: "59:48" }
+
 sections:
   - title: Start here
     id: start
@@ -15,11 +37,6 @@ sections:
         kind: Textbook
         source: AI Safety Atlas
         description: A free online textbook that covers the whole field, from capabilities and risks to alignment, governance and evaluations.
-      - title: Robert Miles AI Safety
-        url: https://www.youtube.com/@RobertMilesAI
-        kind: Videos
-        source: YouTube
-        description: Short, clear videos on the core problems in AI safety. A great place to start if you prefer watching to reading.
       - title: AI 2027
         url: https://ai-2027.com/
         kind: Scenario
@@ -61,15 +78,10 @@ sections:
         source: AI Safety Saarland
         description: Weekly AI Safety and AI Security reading groups on campus. Just drop by.
 
-  - title: Watch and listen
-    id: watch
-    intro: Videos and podcasts for your commute.
+  - title: Podcasts
+    id: listen
+    intro: Long conversations with researchers, for your commute.
     items:
-      - title: "Neural networks series"
-        url: https://www.youtube.com/@3blue1brown
-        kind: Videos
-        source: 3Blue1Brown
-        description: Beautiful visual explanations of how neural networks and transformers actually work.
       - title: AXRP, the AI X-risk Research Podcast
         url: https://axrp.net/
         kind: Podcast
@@ -100,6 +112,11 @@ sections:
         kind: Report
         source: International AI Safety Report
         description: The scientific evidence on the capabilities and risks of advanced AI, written by experts from around the world.
+      - title: LessWrong
+        url: https://www.lesswrong.com/
+        kind: Forum
+        source: LessWrong
+        description: The online community where many AI safety ideas were first discussed. Start with the curated posts, or the "AI" tag for the latest arguments and research.
       - title: AI Alignment Forum
         url: https://www.alignmentforum.org/
         kind: Forum
@@ -123,7 +140,7 @@ sections:
       - title: EU Artificial Intelligence Act
         url: https://artificialintelligenceact.eu/
         kind: Policy
-        source: artificialintelligenceact.eu
+        source: EU AI Act Explorer
         description: The full text of the EU AI Act with summaries and explainers. Useful for understanding the rules now being phased in.
       - title: AI Security Institute
         url: https://www.aisi.gov.uk/

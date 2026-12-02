@@ -2,7 +2,7 @@
 
 # Big numbers at the top of the page. Keep them honest and up to date.
 stats:
-  - { value: "850+", label: "sign-ups for our events since October 2025" }
+  - { value: "850+", label: "sign-ups across our 10 events since October 2025" }
   - { value: "4th", label: "place worldwide at Apart Research's Digital Minds Research Sprint" }
   - { value: "3", label: "local hubs for global Apart Research sprints" }
   - { value: "2", label: "new AI safety groups started by our alumni" }
