@@ -8,10 +8,12 @@ layout: default
   <article class="legal recap-page">
     <a class="back-link" href="{{ '/updates.html' | relative_url }}#recaps">← All updates</a>
     <div class="recap-meta">{% if page.type and page.type != "" %}<span class="chip chip-light">{{ page.type | escape }}</span>{% endif %}<span>{{ page.date | date: "%-d %B %Y" }}</span>{% if photo_count > 1 %}<a class="recap-photo-jump" href="#photos">{{ photo_count }} photos</a>{% endif %}</div>
+    {% if page.partner and page.partner != "" %}<p class="partner-badge"><span aria-hidden="true">✦</span> Hosted with {{ page.partner | escape }}</p>{% endif %}
     <h1>{{ page.title | escape }}</h1>
     {% if page.summary and page.summary != "" %}<p class="lede">{{ page.summary | escape }}</p>{% endif %}
     {% if page.photo and page.photo != "" %}
-    <a class="recap-hero-link" href="{{ page.photo | relative_url | escape }}" data-lightbox="recap" data-caption="{{ hero_alt | escape }}">
+    <a class="recap-hero-link{% if page.photo_fit == 'poster' %} is-poster{% endif %}" href="{{ page.photo | relative_url | escape }}" data-lightbox="recap">
+      {% if page.photo_fit == 'poster' %}<img class="poster-blur" src="{{ page.photo | relative_url | escape }}" alt="" aria-hidden="true">{% endif %}
       <img class="recap-hero" src="{{ page.photo | relative_url | escape }}" alt="{{ hero_alt | escape }}">
       {% if photo_count > 1 %}<span class="recap-hero-hint" aria-hidden="true">View all {{ photo_count }} photos</span>{% endif %}
     </a>
@@ -27,10 +29,9 @@ layout: default
         {% for item in gallery %}
         {% capture cap %}{% if item.alt and item.alt != "" %}{{ item.alt }}{% else %}{{ page.title }}{% endif %}{% endcapture %}
         <figure class="mosaic-item">
-          <a href="{{ item.image | relative_url | escape }}" data-lightbox="recap" data-caption="{{ cap | escape }}">
+          <a href="{{ item.image | relative_url | escape }}" data-lightbox="recap">
             <img src="{{ item.image | relative_url | escape }}" alt="{{ cap | escape }}" loading="lazy">
           </a>
-          {% if item.alt and item.alt != "" %}<figcaption>{{ item.alt | escape }}</figcaption>{% endif %}
         </figure>
         {% endfor %}
       </div>

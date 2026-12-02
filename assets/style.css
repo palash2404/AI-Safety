@@ -1154,3 +1154,14 @@ a.event-link:active, .member-photo:active { transform: scale(0.98); }
   .rail-nav { display: none; }
   .resource-section .resource-grid.rail, .resource-section .video-grid.rail { grid-auto-columns: 82%; gap: 14px; }
 }
+.lb-caption:empty { display: none; }
+.lb-bar:has(.lb-caption:empty) { justify-content: center; }
+
+/* ---------- Posters as covers, partner badge ---------- */
+.recap-photo.is-poster, .recap-hero-link.is-poster { position: relative; overflow: hidden; background: var(--forest-900); }
+.recap-photo.is-poster img:not(.poster-blur) { position: relative; z-index: 1; object-fit: contain; padding: 10px; filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35)); }
+.poster-blur { position: absolute; inset: -20px; width: calc(100% + 40px) !important; height: calc(100% + 40px) !important; object-fit: cover; filter: blur(22px) saturate(1.2) brightness(.7); transform: none !important; }
+.recap-hero-link.is-poster { display: flex; justify-content: center; padding: 24px; }
+.recap-hero-link.is-poster .recap-hero { position: relative; z-index: 1; width: auto; max-width: 100%; max-height: 520px; object-fit: contain; border-radius: 10px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); }
+.partner-badge { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 0.8125rem; font-weight: 600; color: var(--leaf-700); }
+.recap-page .partner-badge { margin-top: -4px; }
