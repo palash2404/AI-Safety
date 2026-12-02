@@ -51,6 +51,16 @@ collections:
         widget: select
         options: [Talk, Workshop, Reading group, Fellowship, Social, Hackathon, Other]
       - { label: Photo, name: photo, widget: image, required: false, accept: "image/jpeg,image/png,image/webp,image/avif,image/gif", hint: "Landscape photos work best. Only use photos where people agreed to be online. Saving a draft already makes the photo public on GitHub, even before review." }
+      - { label: Photo description, name: photo_alt, widget: string, required: false, hint: "What the photo shows, for people using screen readers. Leave empty to use the title." }
+      - label: More photos (gallery)
+        name: gallery
+        widget: list
+        required: false
+        hint: "Shown as a photo grid at the bottom of the event's own page. Only add photos where people agreed to be online."
+        summary: "{{fields.alt}}"
+        fields:
+          - { label: Photo, name: image, widget: image, accept: "image/jpeg,image/png,image/webp,image/avif,image/gif" }
+          - { label: Description, name: alt, widget: string, required: false, hint: "What the photo shows, for screen readers." }
       - { label: Short summary, name: summary, widget: text, hint: "Two or three sentences shown on the Updates page." }
       - { label: Full recap (optional), name: body, widget: markdown, required: false, hint: "If you write something here, the event gets its own page with a 'Read the recap' link." }
 

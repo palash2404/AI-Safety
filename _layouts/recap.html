@@ -8,8 +8,17 @@ layout: default
     <h1>{{ page.title | escape }}</h1>
     {% if page.summary and page.summary != "" %}<p class="lede">{{ page.summary | escape }}</p>{% endif %}
     {% if page.photo and page.photo != "" %}
-    <img class="recap-hero" src="{{ page.photo | relative_url | escape }}" alt="{{ page.title | escape }}">
+    <img class="recap-hero" src="{{ page.photo | relative_url | escape }}" alt="{% if page.photo_alt and page.photo_alt != "" %}{{ page.photo_alt | escape }}{% else %}{{ page.title | escape }}{% endif %}">
     {% endif %}
     {{ content }}
+    {% assign gallery = page.gallery | where_exp: "item", "item.image" %}
+    {% if gallery.size > 0 %}
+    <h2 class="recap-gallery-title">Photos</h2>
+    <div class="recap-gallery">
+      {% for item in gallery %}
+      <a href="{{ item.image | relative_url | escape }}" target="_blank" rel="noopener"><img src="{{ item.image | relative_url | escape }}" alt="{{ item.alt | default: page.title | escape }}" loading="lazy"></a>
+      {% endfor %}
+    </div>
+    {% endif %}
   </article>
 </main>

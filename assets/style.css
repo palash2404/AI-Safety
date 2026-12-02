@@ -409,7 +409,13 @@ a.event-link { text-decoration: none; transition: background .15s ease; }
 @media (hover: hover) and (pointer: fine) { .recap h3 a:hover, .member-name a:hover { color: var(--leaf-700); } }
 .recap-page h1 { margin-bottom: 0; }
 .recap-page .lede { font-size: 1.1875rem; }
-.recap-hero { width: 100%; height: auto; border-radius: 20px; display: block; margin: 8px 0; }
+.recap-hero { width: 100%; height: auto; max-height: 560px; object-fit: cover; border-radius: 20px; display: block; margin: 8px 0; }
+.recap-gallery-title { margin-top: 16px; }
+.recap-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.recap-gallery a { display: block; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; background: var(--mint-100); }
+.recap-gallery a img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0; transition: transform .2s ease; }
+@media (hover: hover) and (pointer: fine) { .recap-gallery a:hover img { transform: scale(1.03); } }
+@media (max-width: 600px) { .recap-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .legal img { max-width: 100%; height: auto; border-radius: 16px; }
 
 /* ---------- Programs & fellowship pages ---------- */
