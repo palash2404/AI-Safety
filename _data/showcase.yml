@@ -40,6 +40,25 @@ alumni:
   - name: An Introductory Fellowship participant
     story: Went on to start AI Safety Kaiserslautern.
 
+# Courses and programs our organisers have completed.
+training:
+  - name: Mahalakshmi Raveenthiran
+    role: Lead · AI Safety Reading Group
+    link: "https://www.linkedin.com/in/mahalakshmiraveenthiran/"
+    did: Completed the ML4Good technical AI safety bootcamp, and attended the European Frontier AI Safety Day in Berlin.
+  - name: Shaun Paul
+    role: Facilitator · Introductory Fellowship
+    link: ""
+    did: Completed the ML4Good governance bootcamp.
+  - name: Apoorva Batham
+    role: Co-Lead · One-Day Events
+    link: "https://www.linkedin.com/in/apoorva-batham/"
+    did: Completed BlueDot Impact's AGI Strategy course.
+  - name: Marharyta Ponomarenko
+    role: Head of Marketing
+    link: "https://www.linkedin.com/in/marharyta-ponomarenko/"
+    did: Completed BlueDot Impact's Technical AI Safety course.
+
 # Speakers who have given talks at our events.
 speakers:
   - { name: Jan Hendrik Kirchner, from: Anthropic }

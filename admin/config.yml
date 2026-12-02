@@ -279,6 +279,16 @@ collections:
             fields:
               - { label: Name, name: name, widget: string }
               - { label: What they did next, name: story, widget: text }
+          - label: Team training
+            name: training
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Role, name: role, widget: string, required: false }
+              - { label: LinkedIn, name: link, widget: string, required: false, pattern: ['^(https://.*)?$', 'Must start with https://'] }
+              - { label: What they did, name: did, widget: text }
           - label: Speakers
             name: speakers
             widget: list

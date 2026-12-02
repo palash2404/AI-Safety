@@ -68,6 +68,29 @@ permalink: /our-work/
   </section>
   {% endif %}
 
+  {% if show.training.size > 0 %}
+  <section class="wrap work-section" id="team-training">
+    <div class="block-head">
+      <p class="eyebrow">Our team</p>
+      <h2>Organisers who keep learning.</h2>
+    </div>
+    <div class="work-alumni">
+      {% for person in show.training %}
+      {% if person.name == nil or person.name == "" %}{% continue %}{% endif %}
+      {% assign parts = person.name | split: " " %}
+      <article class="work-alum">
+        <span class="work-alum-mark" aria-hidden="true">{{ parts.first | slice: 0 | upcase }}{% if parts.size > 1 %}{{ parts.last | slice: 0 | upcase }}{% endif %}</span>
+        <div>
+          <h3>{% if person.link and person.link != "" %}<a href="{{ person.link | escape }}" target="_blank" rel="noopener noreferrer">{{ person.name | escape }}<span class="work-li" aria-label="(LinkedIn, opens in a new tab)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="10.5" x2="8" y2="17"/><circle cx="8" cy="7.3" r="0.6"/><path d="M12 17v-6.5M12 13.5c0-2 1.3-3 2.8-3s2.2 1 2.2 3V17"/></svg></span></a>{% else %}{{ person.name | escape }}{% endif %}</h3>
+          {% if person.role and person.role != "" %}<p class="work-role">{{ person.role | escape }}</p>{% endif %}
+          <p>{{ person.did | escape }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
   {% if show.speakers.size > 0 %}
   <section class="wrap work-section" id="speakers">
     <div class="block-head">

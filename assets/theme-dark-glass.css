@@ -339,3 +339,5 @@ h3 { letter-spacing: -0.01em; }
 .work-stat-value { color: var(--leaf-300); }
 .work-alum-mark { background: rgba(155, 197, 141, 0.16); color: var(--soft-green); }
 .project.resource .work-people { color: var(--soft-green); }
+.work-li, .work-alum .work-role { color: var(--soft-green); }
+@media (hover: hover) and (pointer: fine) { .work-alum h3 a:hover { color: var(--soft-green); } }
