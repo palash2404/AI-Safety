@@ -4,11 +4,11 @@ date: 2026-08-14
 type: Hackathon
 partner: "Apart Research"
 partner_logo: /assets/uploads/partners/apart-research.png
-photo: /assets/uploads/events/2026-08-digital-minds-sprint/1-pizza.jpg
-photo_alt: "Participants chatting over pizza, with the hackathon flipchart in the background."
+photo: /assets/uploads/events/2026-08-digital-minds-sprint/2-teams.jpg
+photo_alt: "Teams working on laptops at shared tables."
 summary: For a weekend we were the in-person Saarbrücken hub of Apart Research's Digital Minds Research Sprint, on the empirical foundations of AI welfare. A team from our hub placed 4th worldwide.
 gallery:
-  - { image: /assets/uploads/events/2026-08-digital-minds-sprint/2-teams.jpg, alt: "Teams working on laptops at shared tables." }
+  - { image: /assets/uploads/events/2026-08-digital-minds-sprint/1-pizza.jpg, alt: "Participants chatting over pizza, with the hackathon flipchart in the background." }
   - { image: /assets/uploads/events/2026-08-digital-minds-sprint/3-room.jpg, alt: "The sprint room, with the flipchart plan." }
   - { image: /assets/uploads/events/2026-08-digital-minds-sprint/4-work.jpg, alt: "Participants at work during the sprint." }
   - { image: /assets/uploads/events/2026-08-digital-minds-sprint/5-work2.jpg, alt: "Teams discussing their projects." }
