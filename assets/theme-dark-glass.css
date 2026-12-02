@@ -329,3 +329,7 @@ h3 { letter-spacing: -0.01em; }
 /* Resources page */
 .resource-jump a { background: rgba(155, 197, 141, 0.12); color: var(--soft-green); }
 @media (hover: hover) and (pointer: fine) { .resource-jump a:hover { background: var(--leaf-500); color: #0b1a12; } .resource h3 a:hover { color: var(--soft-green); } }
+
+/* Event photos */
+.recap-meta .recap-photo-jump { color: var(--soft-green); }
+.mosaic-item a { background: rgba(255, 255, 255, 0.04); }

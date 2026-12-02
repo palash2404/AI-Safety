@@ -1,24 +1,40 @@
 ---
 layout: default
 ---
+{% assign gallery = page.gallery | where_exp: "item", "item.image" %}
+{% assign photo_count = gallery.size %}{% if page.photo and page.photo != "" %}{% assign photo_count = photo_count | plus: 1 %}{% endif %}
+{% capture hero_alt %}{% if page.photo_alt and page.photo_alt != "" %}{{ page.photo_alt }}{% else %}{{ page.title }}{% endif %}{% endcapture %}
 <main class="legal-main">
   <article class="legal recap-page">
     <a class="back-link" href="{{ '/updates.html' | relative_url }}#recaps">← All updates</a>
-    <div class="recap-meta">{% if page.type and page.type != "" %}<span class="chip chip-light">{{ page.type | escape }}</span>{% endif %}<span>{{ page.date | date: "%-d %B %Y" }}</span></div>
+    <div class="recap-meta">{% if page.type and page.type != "" %}<span class="chip chip-light">{{ page.type | escape }}</span>{% endif %}<span>{{ page.date | date: "%-d %B %Y" }}</span>{% if photo_count > 1 %}<a class="recap-photo-jump" href="#photos">{{ photo_count }} photos</a>{% endif %}</div>
     <h1>{{ page.title | escape }}</h1>
     {% if page.summary and page.summary != "" %}<p class="lede">{{ page.summary | escape }}</p>{% endif %}
     {% if page.photo and page.photo != "" %}
-    <img class="recap-hero" src="{{ page.photo | relative_url | escape }}" alt="{% if page.photo_alt and page.photo_alt != "" %}{{ page.photo_alt | escape }}{% else %}{{ page.title | escape }}{% endif %}">
+    <a class="recap-hero-link" href="{{ page.photo | relative_url | escape }}" data-lightbox="recap" data-caption="{{ hero_alt | escape }}">
+      <img class="recap-hero" src="{{ page.photo | relative_url | escape }}" alt="{{ hero_alt | escape }}">
+      {% if photo_count > 1 %}<span class="recap-hero-hint" aria-hidden="true">View all {{ photo_count }} photos</span>{% endif %}
+    </a>
     {% endif %}
     {{ content }}
-    {% assign gallery = page.gallery | where_exp: "item", "item.image" %}
     {% if gallery.size > 0 %}
-    <h2 class="recap-gallery-title">Photos</h2>
-    <div class="recap-gallery">
-      {% for item in gallery %}
-      <a href="{{ item.image | relative_url | escape }}" target="_blank" rel="noopener"><img src="{{ item.image | relative_url | escape }}" alt="{{ item.alt | default: page.title | escape }}" loading="lazy"></a>
-      {% endfor %}
-    </div>
+    <section class="recap-gallery-block" id="photos" aria-labelledby="photos-title">
+      <div class="recap-gallery-head">
+        <h2 id="photos-title" class="recap-gallery-title">Photos</h2>
+        <span class="recap-gallery-count">{{ photo_count }} photos</span>
+      </div>
+      <div class="recap-mosaic{% if gallery.size == 1 %} mosaic-one{% elsif gallery.size == 2 or gallery.size == 4 %} mosaic-two{% endif %}">
+        {% for item in gallery %}
+        {% capture cap %}{% if item.alt and item.alt != "" %}{{ item.alt }}{% else %}{{ page.title }}{% endif %}{% endcapture %}
+        <figure class="mosaic-item">
+          <a href="{{ item.image | relative_url | escape }}" data-lightbox="recap" data-caption="{{ cap | escape }}">
+            <img src="{{ item.image | relative_url | escape }}" alt="{{ cap | escape }}" loading="lazy">
+          </a>
+          {% if item.alt and item.alt != "" %}<figcaption>{{ item.alt | escape }}</figcaption>{% endif %}
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
     {% endif %}
   </article>
 </main>

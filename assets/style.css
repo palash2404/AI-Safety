@@ -410,12 +410,6 @@ a.event-link { text-decoration: none; transition: background .15s ease; }
 .recap-page h1 { margin-bottom: 0; }
 .recap-page .lede { font-size: 1.1875rem; }
 .recap-hero { width: 100%; height: auto; max-height: 560px; object-fit: cover; border-radius: 20px; display: block; margin: 8px 0; }
-.recap-gallery-title { margin-top: 16px; }
-.recap-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.recap-gallery a { display: block; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; background: var(--mint-100); }
-.recap-gallery a img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0; transition: transform .2s ease; }
-@media (hover: hover) and (pointer: fine) { .recap-gallery a:hover img { transform: scale(1.03); } }
-@media (max-width: 600px) { .recap-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .legal img { max-width: 100%; height: auto; border-radius: 16px; }
 
 /* ---------- Programs & fellowship pages ---------- */
@@ -871,3 +865,103 @@ a.event-link:active, .member-photo:active { transform: scale(0.98); }
 .project.resource p { font-size: 0.975rem; }
 @media (max-width: 1000px) { .resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .resource-grid { grid-template-columns: minmax(0, 1fr); } .resource-section { padding-top: 24px; padding-bottom: 24px; } }
+
+/* ---------- Event photos ---------- */
+/* Recap page: hero opens the photo viewer */
+.recap-meta .recap-photo-jump { margin-left: auto; font-weight: 600; color: var(--leaf-700); text-decoration: none; }
+.recap-hero-link { position: relative; display: block; border-radius: 20px; overflow: hidden; margin: 8px 0; cursor: zoom-in; }
+.recap-hero-link .recap-hero { margin: 0; border-radius: 0; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.recap-hero-hint {
+  position: absolute; right: 16px; bottom: 16px; padding: 8px 14px; border-radius: 999px;
+  font-size: 0.875rem; font-weight: 600; color: #fff; background: rgba(8, 20, 14, 0.62);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+@media (hover: hover) and (pointer: fine) { .recap-hero-link:hover .recap-hero { transform: scale(1.02); } }
+
+/* Recap page: mosaic that keeps every photo's shape */
+.recap-gallery-block { margin-top: 24px; scroll-margin-top: 96px; }
+.recap-gallery-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.recap-gallery-count { font-size: 0.875rem; color: var(--text-muted); }
+.recap-mosaic { columns: 3 220px; column-gap: 14px; }
+.recap-mosaic.mosaic-two { columns: 2 220px; }
+.recap-mosaic.mosaic-one { columns: 1; max-width: 520px; }
+.mosaic-item { break-inside: avoid; margin: 0 0 14px; }
+.mosaic-item a { display: block; border-radius: 16px; overflow: hidden; cursor: zoom-in; background: var(--mint-100); }
+.legal .mosaic-item img { display: block; width: 100%; height: auto; border-radius: 0; transition: transform .5s cubic-bezier(.2,.8,.2,1), filter .3s ease; }
+.mosaic-item figcaption { padding: 8px 4px 0; font-size: 0.875rem; line-height: 1.45; color: var(--text-muted); }
+@media (hover: hover) and (pointer: fine) {
+  .mosaic-item a:hover img { transform: scale(1.03); }
+}
+
+/* Updates page: cards with several photos look like a little stack */
+.recap-photo-wrap { position: relative; align-self: stretch; }
+.recap-photo-wrap .recap-photo { position: relative; z-index: 2; }
+.stack-layer {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 20px; z-index: 1;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3); transition: transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.stack-1 { transform: rotate(-2deg) translate(-4px, 3px); z-index: 1; opacity: .9; }
+.stack-2 { transform: rotate(2.2deg) translate(5px, 2px); z-index: 0; opacity: .75; }
+@media (hover: hover) and (pointer: fine) {
+  .recap:hover .stack-1 { transform: rotate(-3.5deg) translate(-10px, 4px); }
+  .recap:hover .stack-2 { transform: rotate(3.5deg) translate(11px, 3px); }
+  .recap:hover .has-stack .recap-photo img { transform: scale(1.03); }
+}
+.recap-photo img { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.photo-count {
+  position: absolute; z-index: 3; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 11px; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; color: #fff;
+  background: rgba(8, 20, 14, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+
+/* Updates page: a slow strip of moments from all events */
+.moments {
+  position: relative; overflow: hidden; margin: 8px 0 40px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.moments-track { display: flex; gap: 12px; width: max-content; animation: moments 120s linear infinite; }
+.moments:hover .moments-track { animation-play-state: paused; }
+.moment { position: relative; flex: 0 0 auto; height: 180px; border-radius: 14px; overflow: hidden; display: block; }
+.moment img { height: 100%; width: auto; display: block; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.moment span {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 14px 12px; font-size: 0.8125rem; font-weight: 600; color: #fff;
+  background: linear-gradient(transparent, rgba(5, 14, 9, 0.85)); opacity: 0; transition: opacity .25s ease;
+}
+@media (hover: hover) and (pointer: fine) { .moment:hover img { transform: scale(1.06); } .moment:hover span { opacity: 1; } }
+@keyframes moments { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 640px) { .moment { height: 140px; } .moments { margin-bottom: 28px; } }
+@media (prefers-reduced-motion: reduce) {
+  .moments { overflow-x: auto; }
+  .moments-track { animation: none; }
+  .stack-layer, .recap-photo img, .mosaic-item img, .recap-hero-link .recap-hero, .moment img { transition: none; }
+}
+
+/* Photo viewer */
+.lightbox {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: rgba(4, 10, 7, 0.94); color: #fff; overscroll-behavior: contain;
+}
+.lightbox::backdrop { background: rgba(4, 10, 7, 0.6); }
+.lightbox[open] { display: flex; flex-direction: column; animation: lb-in .25s ease; }
+@keyframes lb-in { from { opacity: 0; } to { opacity: 1; } }
+.lb-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 64px 72px 8px; }
+.lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); animation: lb-pop .35s cubic-bezier(.2,.8,.2,1); }
+@keyframes lb-pop { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+.lb-bar { display: flex; align-items: center; gap: 16px; padding: 14px 24px 22px; max-width: 960px; width: 100%; margin: 0 auto; }
+.lb-caption { flex: 1; font-size: 0.95rem; line-height: 1.5; color: rgba(255, 255, 255, 0.85); }
+.lb-count { font-size: 0.875rem; color: rgba(255, 255, 255, 0.6); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lb-btn {
+  position: absolute; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px;
+  border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.08); color: #fff; cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) { .lb-btn:hover { background: rgba(255, 255, 255, 0.18); } }
+.lb-close { top: 14px; right: 14px; }
+.lb-prev, .lb-next { top: 50%; transform: translateY(-50%); }
+.lb-prev { left: 14px; } .lb-next { right: 14px; }
+@media (max-width: 640px) {
+  .lb-stage { padding: 64px 8px 8px; }
+  .lb-prev, .lb-next { top: auto; bottom: 14px; transform: none; width: 44px; height: 44px; }
+  .lb-bar { padding: 12px 70px 18px; text-align: center; flex-direction: column; gap: 4px; }
+}
+.recaps-dark .stack-layer { border-radius: 16px; }
