@@ -848,3 +848,26 @@ a.event-link:active, .member-photo:active { transform: scale(0.98); }
 @media (prefers-reduced-motion: reduce) {
   a.event-link:active, .member-photo:active { transform: none; }
 }
+
+/* ---------- Resources page ---------- */
+.resource-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.resource-jump a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 8px 16px; border-radius: 999px;
+  font-weight: 600; font-size: 0.9375rem; text-decoration: none;
+  background: var(--mint-100); color: var(--forest-800);
+}
+@media (hover: hover) and (pointer: fine) { .resource-jump a:hover { background: var(--leaf-700); color: #fff; } }
+.resource-section { padding-top: 40px; padding-bottom: 40px; scroll-margin-top: 96px; }
+.resource-section:last-of-type { padding-bottom: 112px; }
+.resource-intro { color: var(--text-muted); max-width: 680px; margin-top: 12px; }
+.resource-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
+.project.resource { padding: 28px; gap: 14px; }
+.resource-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.resource-source { font-size: 0.875rem; color: var(--text-muted); }
+.project.resource h3 { font-size: 1.25rem; line-height: 1.3; }
+.resource h3 a { color: inherit; text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .resource h3 a:hover { color: var(--leaf-700); } }
+.resource-ext { color: var(--leaf-500); font-size: 0.9em; }
+.project.resource p { font-size: 0.975rem; }
+@media (max-width: 1000px) { .resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .resource-grid { grid-template-columns: minmax(0, 1fr); } .resource-section { padding-top: 24px; padding-bottom: 24px; } }

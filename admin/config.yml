@@ -149,7 +149,7 @@ collections:
   # ---------- Everything else on the site ----------
   - name: site
     label: Site content
-    description: Upcoming events, team, contributors, projects and homepage texts.
+    description: Upcoming events, team, contributors, projects, resources and homepage texts.
     publish: false
     files:
       - name: events
@@ -245,6 +245,30 @@ collections:
               - { label: Description, name: description, widget: text }
               - { label: People working on it, name: people, widget: list, required: false, field: { label: Name, name: name, widget: string } }
 
+      - name: resources
+        label: Resources
+        file: _data/resources.yml
+        fields:
+          - label: Sections (Resources page)
+            name: sections
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Section title, name: title, widget: string }
+              - { label: Short name for links, name: id, widget: string, required: false, hint: "Lowercase, no spaces, e.g. courses. Leave empty to use the title.", pattern: ['^[a-z0-9-]*$', 'Use lowercase letters, numbers and dashes only'] }
+              - { label: Intro, name: intro, widget: text, required: false }
+              - label: Links
+                name: items
+                widget: list
+                required: false
+                summary: "{{fields.kind}} · {{fields.title}}"
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Link, name: url, widget: string, required: false, hint: "Starts with https:// (or / for a page on this site). Leave empty if there's no link.", pattern: ['^(https://|/)', 'Must start with https:// (or / for a page on this site)'] }
+                  - { label: Kind, name: kind, widget: string, required: false, hint: "Small label, e.g. Course, Video, Podcast, Paper" }
+                  - { label: Source, name: source, widget: string, required: false, hint: "Who made it, e.g. BlueDot Impact" }
+                  - { label: Description, name: description, widget: text, required: false, hint: "One or two sentences on why it's worth it." }
       - name: ai_security
         label: AI Security page
         file: _data/ai_security.yml
