@@ -4,6 +4,9 @@ date: 2026-04-16
 type: Talk
 cover_note: Talks + panel · 90 sign-ups
 summary: Our summer semester opened with three talks and a panel on AI safety, AI security and AI ethics, featuring Dr. Christoph Endres, Felix Jahn and Adam Dziedzic.
+photo: /assets/uploads/events/2026-04-semester-kickoff/poster.jpg
+photo_alt: "Event poster: Semester Kickoff with Dr. Christoph Endres, Felix Jahn and Adam Dziedzic. Three researchers, one big question: can we actually make AI safe?"
+photo_fit: poster
 ---
 The evening in E2 5, Hörsaal 1 brought together three researchers from Saarbrücken:
 

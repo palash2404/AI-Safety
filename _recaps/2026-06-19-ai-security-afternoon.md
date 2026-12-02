@@ -9,6 +9,7 @@ gallery:
   - { image: /assets/uploads/events/2026-06-ai-security-afternoon/2-speakers.jpg, alt: "The four speakers standing together in front of the blackboard." }
   - { image: /assets/uploads/events/2026-06-ai-security-afternoon/3-slide.jpg, alt: "A slide on prompt obfuscation for large language models." }
   - { image: /assets/uploads/events/2026-06-ai-security-afternoon/4-audience.jpg, alt: "The audience listening in the lecture hall." }
+  - { image: /assets/uploads/events/2026-06-ai-security-afternoon/poster.jpg, alt: "Event poster: AI Security Afternoon with Dr. Christoph Endres, Celia Rubio-Madrigal, Dr. Lea Schönherr and David Pape." }
 ---
 Four 20 to 30-minute talks in the Günter-Hotz-Hörsaal (E2 2), with time for questions after each:
 

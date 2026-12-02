@@ -7,6 +7,7 @@ photo_alt: "Prof. Dr. Michael Hahn presenting to a full seminar room, with slide
 summary: Prof. Dr. Michael Hahn spoke about what large language models can and can't reason about, the limits of Transformer architectures, and why understanding their internals matters for safety.
 gallery:
   - { image: /assets/uploads/events/2026-02-talk-michael-hahn/2-closing.jpg, alt: "An organiser closing the evening with the AI Safety Saarland mission slide." }
+  - { image: /assets/uploads/events/2026-02-talk-michael-hahn/poster.jpg, alt: "Event poster: Guest talk by Prof. Dr. Michael Hahn, Understanding LLMs via Interpretability and Theory." }
 ---
 Prof. Hahn's talk brought together interpretability (how to analyse what a model represents internally) and theory (what Transformers can and can't compute). Topics included length generalization, translating Transformers into programs, and reading activations in language models. He also explained why this matters for alignment and trustworthy AI.
 

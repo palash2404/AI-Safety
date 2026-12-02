@@ -2,6 +2,7 @@
 title: "Digital Minds Research Sprint: Saarbrücken hub"
 date: 2026-08-14
 type: Hackathon
+partner: "Apart Research"
 photo: /assets/uploads/events/2026-08-digital-minds-sprint/1-pizza.jpg
 photo_alt: "Participants chatting over pizza, with the hackathon flipchart in the background."
 summary: For a weekend we were the in-person Saarbrücken hub of Apart Research's Digital Minds Research Sprint, on the empirical foundations of AI welfare. A team from our hub placed 4th worldwide.
