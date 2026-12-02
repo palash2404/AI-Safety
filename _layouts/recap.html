@@ -8,7 +8,7 @@ layout: default
   <article class="legal recap-page">
     <a class="back-link" href="{{ '/updates.html' | relative_url }}#recaps">← All updates</a>
     <div class="recap-meta">{% if page.type and page.type != "" %}<span class="chip chip-light">{{ page.type | escape }}</span>{% endif %}<span>{{ page.date | date: "%-d %B %Y" }}</span>{% if photo_count > 1 %}<a class="recap-photo-jump" href="#photos">{{ photo_count }} photos</a>{% endif %}</div>
-    {% if page.partner and page.partner != "" %}<p class="partner-badge"><span aria-hidden="true">✦</span> Hosted with {{ page.partner | escape }}</p>{% endif %}
+    {% if page.partner and page.partner != "" %}<p class="partner-row">{% if page.partner_logo and page.partner_logo != "" %}<img src="{{ page.partner_logo | relative_url | escape }}" alt="" width="32" height="32">{% endif %}<span>Hosted with <strong>{{ page.partner | escape }}</strong></span></p>{% endif %}
     <h1>{{ page.title | escape }}</h1>
     {% if page.summary and page.summary != "" %}<p class="lede">{{ page.summary | escape }}</p>{% endif %}
     {% if page.photo and page.photo != "" %}

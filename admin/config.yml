@@ -51,6 +51,8 @@ collections:
         widget: select
         options: [Talk, Workshop, Reading group, Fellowship, Social, Hackathon, Other]
       - { label: Photo, name: photo, widget: image, required: false, accept: "image/jpeg,image/png,image/webp,image/avif,image/gif", hint: "Landscape photos work best. Only use photos where people agreed to be online. Saving a draft already makes the photo public on GitHub, even before review." }
+      - { label: Co-host, name: partner, widget: string, required: false, hint: "e.g. Apart Research. Shown as 'with Apart Research' on the card." }
+      - { label: Co-host logo, name: partner_logo, widget: image, required: false, accept: "image/png,image/jpeg,image/webp", hint: "Small square logo shown on the event page. Only use logos of organisations that co-hosted the event." }
       - { label: Cover text (only without a photo), name: cover_note, widget: string, required: false, hint: "Short line on the designed cover shown when there's no photo, e.g. Online · worldwide. Leave empty to show the month." }
       - { label: Photo description, name: photo_alt, widget: string, required: false, hint: "What the photo shows, for people using screen readers. Leave empty to use the title." }
       - label: More photos (gallery)

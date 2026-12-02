@@ -1165,3 +1165,6 @@ a.event-link:active, .member-photo:active { transform: scale(0.98); }
 .recap-hero-link.is-poster .recap-hero { position: relative; z-index: 1; width: auto; max-width: 100%; max-height: 520px; object-fit: contain; border-radius: 10px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); }
 .partner-badge { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 0.8125rem; font-weight: 600; color: var(--leaf-700); }
 .recap-page .partner-badge { margin-top: -4px; }
+.partner-row { display: inline-flex; align-items: center; gap: 12px; margin: -2px 0 4px; padding: 6px 16px 6px 6px; border-radius: 999px; background: var(--mint-100); border: 1px solid var(--mint-150); font-size: 0.9375rem; color: var(--text-muted); }
+.partner-row img { width: 32px; height: 32px; border-radius: 999px; display: block; }
+.partner-row strong { color: var(--text); font-weight: 600; }
