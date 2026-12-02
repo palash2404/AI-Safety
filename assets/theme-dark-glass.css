@@ -333,3 +333,9 @@ h3 { letter-spacing: -0.01em; }
 /* Event photos */
 .recap-meta .recap-photo-jump { color: var(--soft-green); }
 .mosaic-item a { background: rgba(255, 255, 255, 0.04); }
+
+/* Our work page */
+.work-stat, .work-alum, .work-speakers li { background: var(--glass); border: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px var(--hair); }
+.work-stat-value { color: var(--leaf-300); }
+.work-alum-mark { background: rgba(155, 197, 141, 0.16); color: var(--soft-green); }
+.project.resource .work-people { color: var(--soft-green); }

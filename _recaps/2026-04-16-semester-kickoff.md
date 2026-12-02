@@ -2,6 +2,7 @@
 title: "Semester Kickoff: Can We Actually Make AI Safe?"
 date: 2026-04-16
 type: Talk
+cover_note: Talks + panel · 90 sign-ups
 summary: Our summer semester opened with three talks and a panel on AI safety, AI security and AI ethics, featuring Dr. Christoph Endres, Felix Jahn and Adam Dziedzic.
 ---
 The evening in E2 5, Hörsaal 1 brought together three researchers from Saarbrücken:

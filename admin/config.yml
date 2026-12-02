@@ -51,6 +51,7 @@ collections:
         widget: select
         options: [Talk, Workshop, Reading group, Fellowship, Social, Hackathon, Other]
       - { label: Photo, name: photo, widget: image, required: false, accept: "image/jpeg,image/png,image/webp,image/avif,image/gif", hint: "Landscape photos work best. Only use photos where people agreed to be online. Saving a draft already makes the photo public on GitHub, even before review." }
+      - { label: Cover text (only without a photo), name: cover_note, widget: string, required: false, hint: "Short line on the designed cover shown when there's no photo, e.g. Online · worldwide. Leave empty to show the month." }
       - { label: Photo description, name: photo_alt, widget: string, required: false, hint: "What the photo shows, for people using screen readers. Leave empty to use the title." }
       - label: More photos (gallery)
         name: gallery
@@ -149,7 +150,7 @@ collections:
   # ---------- Everything else on the site ----------
   - name: site
     label: Site content
-    description: Upcoming events, team, contributors, projects, resources and homepage texts.
+    description: Upcoming events, team, contributors, projects, our work, resources and homepage texts.
     publish: false
     files:
       - name: events
@@ -245,6 +246,47 @@ collections:
               - { label: Description, name: description, widget: text }
               - { label: People working on it, name: people, widget: list, required: false, field: { label: Name, name: name, widget: string } }
 
+      - name: showcase
+        label: Our work
+        file: _data/showcase.yml
+        fields:
+          - label: Numbers at the top
+            name: stats
+            widget: list
+            required: false
+            summary: "{{fields.value}} {{fields.label}}"
+            fields:
+              - { label: Number, name: value, widget: string, hint: "e.g. 850+ or 4th" }
+              - { label: Label, name: label, widget: string }
+          - label: Research
+            name: research
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            hint: "The first item is shown large."
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Link, name: url, widget: string, required: false, pattern: ['^(https://|/)', 'Must start with https:// (or / for a page on this site)'] }
+              - { label: Kind, name: kind, widget: string, required: false, hint: "e.g. Paper · IASEAI '26" }
+              - { label: People, name: people, widget: string, required: false }
+              - { label: Description, name: description, widget: text, required: false }
+          - label: Alumni
+            name: alumni
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            hint: "Only add people who are happy to be featured."
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: What they did next, name: story, widget: text }
+          - label: Speakers
+            name: speakers
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Affiliation, name: from, widget: string, required: false }
       - name: resources
         label: Resources
         file: _data/resources.yml

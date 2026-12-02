@@ -1,0 +1,56 @@
+# "Our work" page (/our-work/) — edit in the editor at /admin (Site content → Our work).
+
+# Big numbers at the top of the page. Keep them honest and up to date.
+stats:
+  - { value: "850+", label: "sign-ups for our events since October 2025" }
+  - { value: "4th", label: "place worldwide at Apart Research's Digital Minds Research Sprint" }
+  - { value: "3", label: "local hubs for global Apart Research sprints" }
+  - { value: "2", label: "new AI safety groups started by our alumni" }
+
+# Papers, research projects and talks by our members and alumni.
+research:
+  - title: "Safe for Whom? Rethinking How We Evaluate the Safety of LLMs for Real Users"
+    url: https://arxiv.org/abs/2512.10687
+    kind: Paper · IASEAI '26
+    people: Manon Kempermann, Sai Suresh Macharla Vasu, Mahalakshmi Raveenthiran, Theo Farrell, Ingmar Weber
+    description: Millions of people ask chatbots for advice on money and health, where harm depends on who is asking. The paper shows that the same GPT-5, Claude Sonnet 4 and Gemini 2.5 Pro answers look much safer to evaluators who don't know the user's situation. For vulnerable users, scores dropped from safe (5/7) to somewhat unsafe (3/7). The fix isn't just more realistic prompts, either. Peer-reviewed and accepted at IASEAI '26, by our founder and one of our leads.
+  - title: "In-Training Defenses against Emergent Misalignment in Language Models"
+    url: https://arxiv.org/abs/2508.06249
+    kind: Paper
+    people: Esha Afzal and co-authors
+    description: Started as a project in our Interdisciplinary Research Incubator and became a paper on arXiv. Esha is now writing her thesis with Florian Mai.
+  - title: "One Dial, Not a Tree: Occupational Personas and Emergent Misalignment"
+    url: https://apartresearch.com/project/one-dial-not-a-tree-occupational-personas-and-emergent-misalignment-ukf6
+    kind: Research sprint · 4th place
+    people: Shreyansh Tripathi, Apoorva Batham, Marharyta Ponomarenko, Nurangez Qurbonova
+    description: Built over one weekend at our hub of the Digital Minds Research Sprint. It shows that a single "misalignment dial", not a tree of related roles, explains how job personas change emergent misalignment.
+  - title: Quantifying failure modes in alignment techniques
+    kind: Conference talk
+    people: Yunika Bajracharya, supervised by Florian Mai
+    description: An incubator project accepted for presentation at KU Leuven's International Conference on Large-Scale AI Risks.
+
+# Where people went after AI Safety Saarland.
+alumni:
+  - name: Yunika Bajracharya
+    story: Was a research fellow in our Interdisciplinary Research Incubator, and now leads AI Safety Nepal.
+  - name: Shreyansh Tripathi
+    story: Received a BlueDot Rapid Grant for interpretability research, joined the SAIGE incubator, and now works on the safety of agentic systems at MPI-SWS.
+  - name: Esha Afzal
+    story: Turned her incubator project into a paper, led our AI Security Reading Group, and is now writing her thesis with Florian Mai.
+  - name: An Introductory Fellowship participant
+    story: Went on to start AI Safety Kaiserslautern.
+
+# Speakers who have given talks at our events.
+speakers:
+  - { name: Jan Hendrik Kirchner, from: Anthropic }
+  - { name: Prof. Dr. Franziska Boenisch, from: CISPA }
+  - { name: Prof. Dr. Michael Hahn, from: Saarland University }
+  - { name: Dr. Christoph Endres, from: sequire technology }
+  - { name: Felix Jahn, from: DFKI }
+  - { name: Adam Dziedzic, from: CISPA }
+  - { name: Dr. Lea Schönherr, from: CISPA }
+  - { name: Celia Rubio-Madrigal, from: CISPA }
+  - { name: David Pape, from: CISPA }
+  - { name: Prof. Dr. Roland Aydin }
+  - { name: Sarah Sterz, from: Center for Perspicuous Computing }
+  - { name: Marius Mosbach }

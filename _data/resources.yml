@@ -136,24 +136,20 @@ sections:
         source: Center for AI Safety
         description: A one-sentence statement on the risk of extinction from AI, signed by hundreds of AI researchers and leaders.
 
-  - title: From our community
+  - title: Research by our members
     id: community
-    intro: Research and projects by people who came through AI Safety Saarland.
+    intro: Papers and projects by people from AI Safety Saarland are collected on our Our work page.
     items:
-      - title: "In-Training Defenses against Emergent Misalignment in Language Models"
-        url: https://arxiv.org/abs/2508.06249
+      - title: "Safe for Whom? Rethinking How We Evaluate the Safety of LLMs for Real Users"
+        url: https://arxiv.org/abs/2512.10687
         kind: Paper
-        source: Esha Afzal and co-authors
-        description: Started as a project in our Interdisciplinary Research Incubator and became a paper on arXiv.
-      - title: "One Dial, Not a Tree: Occupational Personas and Emergent Misalignment"
-        url: https://apartresearch.com/project/one-dial-not-a-tree-occupational-personas-and-emergent-misalignment-ukf6
-        kind: Research project
-        source: Apart Research
-        description: Built at our hub of the Digital Minds Research Sprint by Shreyansh Tripathi, Apoorva Batham, Marharyta Ponomarenko and Nurangez Qurbonova. Placed 4th worldwide.
-      - title: Quantifying failure modes in alignment techniques
-        kind: Conference talk
-        source: Yunika Bajracharya
-        description: An incubator project supervised by Florian Mai, accepted for presentation at KU Leuven's International Conference on Large-Scale AI Risks. Yunika now leads AI Safety Nepal.
+        source: IASEAI '26
+        description: How safe chatbot advice on money and health really is depends on who is asking. By our founder Manon Kempermann and lead Mahalakshmi Raveenthiran, with co-authors.
+      - title: See all our work
+        url: /our-work/
+        kind: Showcase
+        source: AI Safety Saarland
+        description: More papers, a 4th place at an Apart Research sprint, and where our alumni went next.
 
   - title: Get involved
     id: involved

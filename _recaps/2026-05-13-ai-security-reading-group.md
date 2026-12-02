@@ -2,6 +2,7 @@
 title: AI Security Reading Group, Summer 2026
 date: 2026-05-13
 type: Reading group
+cover_note: Six weeks · six topics
 summary: A six-week reading group on how to secure advanced AI systems, from protecting model weights to catching AI agents that go rogue. Led by Esha Afzal.
 ---
 Each week covered one topic, with members splitting into teams to read and present different sides of it:
