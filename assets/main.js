@@ -135,7 +135,8 @@
     current = (i + links.length) % links.length;
     var link = links[current];
     img.src = link.getAttribute('href');
-    img.alt = link.getAttribute('data-caption') || '';
+    var inner = link.querySelector('img');
+    img.alt = link.getAttribute('data-caption') || (inner ? inner.alt : '');
     caption.textContent = link.getAttribute('data-caption') || '';
     count.textContent = (current + 1) + ' / ' + links.length;
     // Restart the small pop-in animation for each photo

@@ -1154,3 +1154,5 @@ a.event-link:active, .member-photo:active { transform: scale(0.98); }
   .rail-nav { display: none; }
   .resource-section .resource-grid.rail, .resource-section .video-grid.rail { grid-auto-columns: 82%; gap: 14px; }
 }
+.lb-caption:empty { display: none; }
+.lb-bar:has(.lb-caption:empty) { justify-content: center; }
