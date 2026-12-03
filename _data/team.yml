@@ -3,6 +3,10 @@ advisors:
     role: Founder
     photo: /assets/uploads/team/manon-kempermann.jpg
     link: "https://www.linkedin.com/in/manon-kempermann-%F0%9F%94%B6-0a8396263/"
+  - name: Johannes Rolshausen
+    role: AI Safety Research Engineer
+    photo: /assets/uploads/team/johannes-rolshausen.jpg
+    link: "https://www.linkedin.com/in/johannes-rolshausen/"
 members:
   - name: Mahalakshmi Raveenthiran
     role: Lead · AI Safety Reading Group
