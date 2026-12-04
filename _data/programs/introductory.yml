@@ -1,6 +1,6 @@
 # Introductory Fellowship page — edit in the editor at /admin (Programs → Introductory Fellowship)
 live: true  # false = hidden from the website (the page and all links to it), but kept here
-featured: true  # true = shown in the "Happening now" cards at the top of the homepage
+featured: false  # true = shown in the "Happening now" cards at the top of the homepage
 name: Introductory Fellowship
 tag: Weekly
 tagline: Learn. Discuss. Reflect. Shape the future of AI.
@@ -12,9 +12,12 @@ facts:
   - About 4 hours per week
   - In person in Saarbrücken
   - No prior experience needed
-apply_link: "https://docs.google.com/forms/d/e/1FAIpQLSfti85fVRd2P2RAIC98bvgciyEEYQqCKRITDdZwx1_tyvWBOA/viewform"
+apply_link: ""
 apply_label: Apply now
-closed_note: Applications are currently closed. Join our WhatsApp community to hear first when the next round opens.
+closed_note: Applications for this round are closed. You can still get involved now — join one of our weekly reading groups (no sign-up needed), or apply for the AI Safety Bootcamp in January.
+alternatives:
+  - { label: Join a reading group, url: /reading-groups/ }
+  - { label: Apply for the Bootcamp, url: /bootcamp/ }
 
 about_title: Why join the fellowship?
 about: |
@@ -25,8 +28,9 @@ about: |
 details:
   - title: Key dates
     text: |
-      - **Applications open now:** [fill in the application form](https://docs.google.com/forms/d/e/1FAIpQLSfti85fVRd2P2RAIC98bvgciyEEYQqCKRITDdZwx1_tyvWBOA/viewform)
+      - **Applications for this round are closed.** Join our [WhatsApp community](https://chat.whatsapp.com/GxmhCN5r8cU3ESduqJorAM) to hear first when the next round opens.
       - **Third week of November (from 16 November):** Fellowship kick-off
+      - **In the meantime:** drop by a [reading group](/reading-groups/) or apply for the [AI Safety Bootcamp](/bootcamp/)
   - title: Prerequisites
     text: |
       No prior technical experience is required. We welcome applicants from all backgrounds who share a curiosity about one central question: **How can we make AI beneficial to humanity?**

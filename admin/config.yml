@@ -86,6 +86,26 @@ collections:
           - { label: Summary (Programs page card), name: summary, widget: text }
           - { label: Quick facts, name: facts, widget: list, required: false, hint: "Short chips under the heading, e.g. 10 weeks", field: { label: Fact, name: fact, widget: string } }
           - { label: Application link, name: apply_link, widget: string, required: false, hint: "Paste the application form link when applications open. Leave empty when they're closed.", pattern: ['^(https://|/)', 'Must start with https:// (or / for a page on this site)'] }
+          - label: Buttons instead of an application (e.g. WhatsApp groups)
+            name: cta_links
+            widget: list
+            required: false
+            hint: "If set, these buttons replace the application button. The first one is highlighted."
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Button text, name: label, widget: string }
+              - { label: Link, name: url, widget: string, pattern: ['^(https://|/)', 'Must start with https:// (or / for a page on this site)'] }
+          - { label: Note under those buttons, name: cta_note, widget: string, required: false }
+          - { label: Homepage button text (with buttons above), name: now_label, widget: string, required: false, hint: "e.g. Join on WhatsApp" }
+          - label: Other options when applications are closed
+            name: alternatives
+            widget: list
+            required: false
+            hint: "Shown as buttons when there's no application link, e.g. Join a reading group → /reading-groups/"
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Button text, name: label, widget: string }
+              - { label: Link, name: url, widget: string, pattern: ['^(https://|/)', 'Must start with https:// (or / for a page on this site)'] }
           - { label: Button text, name: apply_label, widget: string, required: false, hint: "Leave empty for \"Apply now\"" }
           - { label: Note when applications are closed, name: closed_note, widget: text, required: false }
           - { label: Main section heading, name: about_title, widget: string }
