@@ -7,6 +7,7 @@ photo_alt: "Prof. Dr. Franziska Boenisch presenting a slide titled \"Attributing
 summary: Prof. Dr. Franziska Boenisch from CISPA spoke about how foundation models memorize their training data, how to measure it, and how to stop models from reproducing it.
 gallery:
   - { image: /assets/uploads/events/2026-01-talk-franziska-boenisch/2-group.jpg, alt: "Prof. Dr. Franziska Boenisch with two AI Safety Saarland organisers." }
+  - { image: /assets/uploads/events/2026-01-talk-franziska-boenisch/8-team.jpg, alt: "Prof. Dr. Franziska Boenisch with AI Safety Saarland organisers and members after her talk." }
   - { image: /assets/uploads/events/2026-01-talk-franziska-boenisch/4-slide.jpg, alt: "A slide on measuring memorization in self-supervised encoders." }
   - { image: /assets/uploads/events/2026-01-talk-franziska-boenisch/3-audience.jpg, alt: "The audience in the lecture hall." }
   - { image: /assets/uploads/events/2026-01-talk-franziska-boenisch/6-discussion.jpg, alt: "Audience members discussing during the Q&A." }

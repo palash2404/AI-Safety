@@ -16,9 +16,9 @@ research:
     description: Millions of people ask chatbots for advice on money and health, where harm depends on who is asking. The paper shows that the same GPT-5, Claude Sonnet 4 and Gemini 2.5 Pro answers look much safer to evaluators who don't know the user's situation. For vulnerable users, scores dropped from safe (5/7) to somewhat unsafe (3/7). The fix isn't just more realistic prompts, either. Peer-reviewed and accepted at IASEAI '26, by our founder and one of our leads.
   - title: "In-Training Defenses against Emergent Misalignment in Language Models"
     url: https://arxiv.org/abs/2508.06249
-    kind: Paper
+    kind: Paper · ICML
     people: Esha Afzal and co-authors
-    description: Started as a project in our Interdisciplinary Research Incubator and became a paper on arXiv. Esha is now writing her thesis with Florian Mai.
+    description: Started as a project in our Interdisciplinary Research Incubator and is being published at ICML. Esha is now writing her thesis with Florian Mai.
   - title: "One Dial, Not a Tree: Occupational Personas and Emergent Misalignment"
     url: https://apartresearch.com/project/one-dial-not-a-tree-occupational-personas-and-emergent-misalignment-ukf6
     kind: Research sprint · 4th place
@@ -36,7 +36,7 @@ alumni:
   - name: Shreyansh Tripathi
     story: Received a BlueDot Rapid Grant for interpretability research, joined the SAIGE incubator, and now works on the safety of agentic systems at MPI-SWS.
   - name: Esha Afzal
-    story: Turned her incubator project into a paper, led our AI Security Reading Group, and is now writing her thesis with Florian Mai.
+    story: Turned her incubator project into a paper being published at ICML, led our AI Security Reading Group, and is now writing her thesis with Florian Mai.
   - name: An Introductory Fellowship participant
     story: Went on to start AI Safety Kaiserslautern.
 
@@ -51,7 +51,7 @@ training:
     link: "https://www.linkedin.com/in/shaunpaul2002/"
     did: Completed the ML4Good governance bootcamp.
   - name: Apoorva Batham
-    role: Co-Lead · One-Day Events
+    role: Co-Lead · Public Events
     link: "https://www.linkedin.com/in/apoorva-batham/"
     did: Completed BlueDot Impact's AGI Strategy course.
   - name: Marharyta Ponomarenko

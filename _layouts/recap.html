@@ -7,7 +7,7 @@ layout: default
 <main class="legal-main">
   <article class="legal recap-page">
     <a class="back-link" href="{{ '/updates.html' | relative_url }}#recaps">← All updates</a>
-    <div class="recap-meta">{% if page.type and page.type != "" %}<span class="chip chip-light">{{ page.type | escape }}</span>{% endif %}<span>{{ page.date | date: "%-d %B %Y" }}</span>{% if photo_count > 1 %}<a class="recap-photo-jump" href="#photos">{{ photo_count }} photos</a>{% endif %}</div>
+    <div class="recap-meta">{% if page.type and page.type != "" %}<span class="chip chip-light">{{ page.type | escape }}</span>{% endif %}<span>{{ page.date | date: "%-d %B %Y" }}</span>{% if photo_count > 1 %}<a class="recap-photo-jump" href="#photos">See photos</a>{% endif %}</div>
     {% if page.partner and page.partner != "" %}<p class="partner-row">{% if page.partner_logo and page.partner_logo != "" %}<img src="{{ page.partner_logo | relative_url | escape }}" alt="" width="32" height="32">{% endif %}<span>Hosted with <strong>{{ page.partner | escape }}</strong></span></p>{% endif %}
     <h1>{{ page.title | escape }}</h1>
     {% if page.summary and page.summary != "" %}<p class="lede">{{ page.summary | escape }}</p>{% endif %}
@@ -15,7 +15,7 @@ layout: default
     <a class="recap-hero-link{% if page.photo_fit == 'poster' %} is-poster{% endif %}" href="{{ page.photo | relative_url | escape }}" data-lightbox="recap">
       {% if page.photo_fit == 'poster' %}<img class="poster-blur" src="{{ page.photo | relative_url | escape }}" alt="" aria-hidden="true">{% endif %}
       <img class="recap-hero" src="{{ page.photo | relative_url | escape }}" alt="{{ hero_alt | escape }}">
-      {% if photo_count > 1 %}<span class="recap-hero-hint" aria-hidden="true">View all {{ photo_count }} photos</span>{% endif %}
+      {% if photo_count > 1 %}<span class="recap-hero-hint" aria-hidden="true">View all photos</span>{% endif %}
     </a>
     {% endif %}
     {{ content }}
@@ -23,7 +23,6 @@ layout: default
     <section class="recap-gallery-block" id="photos" aria-labelledby="photos-title">
       <div class="recap-gallery-head">
         <h2 id="photos-title" class="recap-gallery-title">Photos</h2>
-        <span class="recap-gallery-count">{{ photo_count }} photos</span>
       </div>
       <div class="recap-mosaic{% if gallery.size == 1 %} mosaic-one{% elsif gallery.size == 2 or gallery.size == 4 %} mosaic-two{% endif %}">
         {% for item in gallery %}
