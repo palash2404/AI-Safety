@@ -7,7 +7,6 @@ photo_alt: "Prof. Dr. Michael Hahn presenting to a full seminar room, with slide
 summary: Prof. Dr. Michael Hahn spoke about what large language models can and can't reason about, the limits of Transformer architectures, and why understanding their internals matters for safety.
 gallery:
   - { image: /assets/uploads/events/2026-02-talk-michael-hahn/4-room.jpg, alt: "Prof. Dr. Michael Hahn presenting to a full room." }
-  - { image: /assets/uploads/events/2026-02-talk-michael-hahn/3-team.jpg, alt: "Prof. Dr. Michael Hahn with AI Safety Saarland organisers and Prof. Dr. Franziska Boenisch." }
   - { image: /assets/uploads/events/2026-02-talk-michael-hahn/5-thanks.jpg, alt: "An organiser thanking the audience, with Prof. Dr. Michael Hahn." }
   - { image: /assets/uploads/events/2026-02-talk-michael-hahn/2-closing.jpg, alt: "The closing slide with the AI Safety Saarland mission." }
 ---
