@@ -106,6 +106,7 @@ permalink: /our-work/
         <div class="speaker-link">
           <span class="speaker-photo">{% if s.photo and s.photo != "" %}<img src="{{ s.photo | relative_url | escape }}" alt="" width="160" height="160" loading="lazy">{% else %}{{ parts.first | slice: 0 }}{{ parts.last | slice: 0 }}{% endif %}</span>
           <span class="speaker-name">{{ s.name | escape }}</span>
+          {% if s.role and s.role != "" %}<span class="speaker-role">{{ s.role | escape }}</span>{% endif %}
           {% if s.from and s.from != "" %}<span class="speaker-from">{{ s.from | escape }}</span>{% endif %}
           {% if s.events.size > 0 %}<span class="speaker-events">{% for e in s.events %}<a href="{{ e.url | relative_url }}">{{ e.label | escape }} <span aria-hidden="true">→</span></a>{% endfor %}</span>{% endif %}
         </div>

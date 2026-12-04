@@ -318,7 +318,17 @@ collections:
             summary: "{{fields.name}}"
             fields:
               - { label: Name, name: name, widget: string }
-              - { label: Affiliation, name: from, widget: string, required: false }
+              - { label: Role, name: role, widget: string, required: false, hint: "e.g. PhD researcher, security of LLMs" }
+              - { label: Organisation, name: from, widget: string, required: false }
+              - { label: Photo, name: photo, widget: image, required: false, accept: "image/jpeg,image/png,image/webp", hint: "Square photo. Leave empty to show initials." }
+              - label: Events they spoke at
+                name: events
+                widget: list
+                required: false
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: Button text, name: label, widget: string }
+                  - { label: Link, name: url, widget: string, hint: "e.g. /updates/2026-06-19-ai-security-afternoon/" }
       - name: resources
         label: Resources
         file: _data/resources.yml
