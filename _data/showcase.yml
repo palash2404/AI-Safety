@@ -58,6 +58,10 @@ training:
     role: Head of Marketing
     link: "https://www.linkedin.com/in/marharyta-ponomarenko/"
     did: Completed BlueDot Impact's Technical AI Safety course.
+  - name: Johannes Rolshausen
+    role: AI Safety Research Engineer · Advisor
+    link: "https://www.linkedin.com/in/johannes-rolshausen/"
+    did: Attended a creator bootcamp in Berkeley, and is now reworking our social media and program planning. He also co-organises our AI Safety Bootcamp.
 
 # Speakers who have given talks at our events.
 speakers:
