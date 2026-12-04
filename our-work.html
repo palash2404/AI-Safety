@@ -97,10 +97,19 @@ permalink: /our-work/
     <div class="block-head">
       <p class="eyebrow">Speakers</p>
       <h2>Researchers who have spoken at our events.</h2>
+      <p class="resource-intro">Scientists from CISPA, DFKI, Saarland University and beyond who have shared their work with our community. Select a speaker to see the event.</p>
     </div>
-    <ul class="work-speakers">
+    <ul class="speaker-grid">
       {% for s in show.speakers %}{% if s.name == nil or s.name == "" %}{% continue %}{% endif %}
-      <li><span class="work-speaker-name">{{ s.name | escape }}</span>{% if s.from and s.from != "" %}<span class="work-speaker-from">{{ s.from | escape }}</span>{% endif %}</li>
+      {% assign clean = s.name | remove: "Prof. " | remove: "Dr. " %}{% assign parts = clean | split: " " %}
+      <li class="speaker">
+        {% if s.recap %}<a class="speaker-link" href="{{ s.recap | relative_url }}">{% else %}<div class="speaker-link">{% endif %}
+          <span class="speaker-photo">{% if s.photo and s.photo != "" %}<img src="{{ s.photo | relative_url | escape }}" alt="" width="160" height="160" loading="lazy">{% else %}{{ parts.first | slice: 0 }}{{ parts.last | slice: 0 }}{% endif %}</span>
+          <span class="speaker-name">{{ s.name | escape }}</span>
+          {% if s.from and s.from != "" %}<span class="speaker-from">{{ s.from | escape }}</span>{% endif %}
+          {% if s.talk and s.talk != "" %}<span class="speaker-talk">{{ s.talk | escape }}</span>{% endif %}
+        {% if s.recap %}</a>{% else %}</div>{% endif %}
+      </li>
       {% endfor %}
     </ul>
   </section>
