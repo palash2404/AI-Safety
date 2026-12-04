@@ -65,65 +65,66 @@ training:
 
 # Speakers who have given talks at our events.
 # photo: square image in assets/uploads/speakers/ (leave empty to show initials)
-# talk: short topic line; recap: the event recap page it links to
+# events: the event recap pages where they spoke
 speakers:
   - name: "Jan Hendrik Kirchner"
     from: "Anthropic"
     photo: /assets/uploads/speakers/jan-kirchner.jpg
-    talk: "An introduction to AI safety"
-    recap: /updates/2025-10-23-kick-off-jan-kirchner/
+    events:
+      - { label: "Kick-Off 2025", url: /updates/2025-10-23-kick-off-jan-kirchner/ }
   - name: "Prof. Dr. Franziska Boenisch"
     from: "CISPA"
     photo: /assets/uploads/speakers/franziska-boenisch.jpg
-    talk: "Inside AI's memory"
-    recap: /updates/2026-01-30-talk-franziska-boenisch/
+    events:
+      - { label: "Guest talk, January 2026", url: /updates/2026-01-30-talk-franziska-boenisch/ }
   - name: "Prof. Dr. Michael Hahn"
     from: "Saarland University"
     photo: /assets/uploads/speakers/michael-hahn.jpg
-    talk: "Understanding LLMs via interpretability and theory"
-    recap: /updates/2026-02-06-talk-michael-hahn/
+    events:
+      - { label: "Guest talk, February 2026", url: /updates/2026-02-06-talk-michael-hahn/ }
   - name: "Dr. Christoph Endres"
     from: "sequire technology"
     photo: /assets/uploads/speakers/christoph-endres.jpg
-    talk: "Semester Kickoff and AI Security Afternoon"
-    recap: /updates/2026-06-19-ai-security-afternoon/
+    events:
+      - { label: "Semester Kickoff 2026", url: /updates/2026-04-16-semester-kickoff/ }
+      - { label: "AI Security Afternoon", url: /updates/2026-06-19-ai-security-afternoon/ }
   - name: "Felix Jahn"
     from: "DFKI"
     photo: /assets/uploads/speakers/felix-jahn.jpg
-    talk: "Reason-based architectures for safe AI"
-    recap: /updates/2026-04-16-semester-kickoff/
+    events:
+      - { label: "Semester Kickoff 2026", url: /updates/2026-04-16-semester-kickoff/ }
   - name: "Adam Dziedzic"
     from: "CISPA"
     photo: /assets/uploads/speakers/adam-dziedzic.jpg
-    talk: "Trustworthy machine learning"
-    recap: /updates/2026-04-16-semester-kickoff/
+    events:
+      - { label: "Semester Kickoff 2026", url: /updates/2026-04-16-semester-kickoff/ }
   - name: "Dr. Lea Schönherr"
     from: "CISPA"
     photo: /assets/uploads/speakers/lea-schoenherr.jpg
-    talk: "Can we build trustworthy AI systems?"
-    recap: /updates/2026-06-19-ai-security-afternoon/
+    events:
+      - { label: "AI Security Afternoon", url: /updates/2026-06-19-ai-security-afternoon/ }
   - name: "Celia Rubio-Madrigal"
     from: "CISPA"
     photo: /assets/uploads/speakers/celia-rubio-madrigal.jpg
-    talk: "When do simple models win?"
-    recap: /updates/2026-06-19-ai-security-afternoon/
+    events:
+      - { label: "AI Security Afternoon", url: /updates/2026-06-19-ai-security-afternoon/ }
   - name: "David Pape"
     from: "CISPA"
     photo: /assets/uploads/speakers/david-pape.jpg
-    talk: "Security challenges across the LLM lifecycle"
-    recap: /updates/2026-06-19-ai-security-afternoon/
+    events:
+      - { label: "AI Security Afternoon", url: /updates/2026-06-19-ai-security-afternoon/ }
   - name: "Prof. Dr. Roland Aydin"
     from: "Hamburg University of Technology"
     photo: /assets/uploads/speakers/roland-aydin.jpg
-    talk: "Why RL-trained agents have no brakes"
-    recap: /updates/2026-11-26-whos-really-in-control/
+    events:
+      - { label: "Who's Really in Control?", url: /updates/2026-11-26-whos-really-in-control/ }
   - name: "Sarah Sterz"
     from: "Center for Perspicuous Computing"
     photo: /assets/uploads/speakers/sarah-sterz.jpg
-    talk: "Effective human oversight of AI"
-    recap: /updates/2026-11-26-whos-really-in-control/
+    events:
+      - { label: "Who's Really in Control?", url: /updates/2026-11-26-whos-really-in-control/ }
   - name: "Marius Mosbach"
     from: "Saarland University & DFKI"
     photo: /assets/uploads/speakers/marius-mosbach.jpg
-    talk: "Interpreting vision-language models"
-    recap: /updates/2026-11-26-whos-really-in-control/
+    events:
+      - { label: "Who's Really in Control?", url: /updates/2026-11-26-whos-really-in-control/ }

@@ -357,3 +357,4 @@ h3 { letter-spacing: -0.01em; }
 .speaker-from { color: var(--soft-green); }
 .speaker-photo { box-shadow: 0 0 0 3px var(--ink), 0 0 0 4px rgba(155, 197, 141, 0.35); }
 @media (hover: hover) and (pointer: fine) { a.speaker-link:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(155, 197, 141, 0.45); } }
+.speaker-events a { color: var(--soft-green); background: rgba(255, 255, 255, 0.04); border-color: var(--hair); }
