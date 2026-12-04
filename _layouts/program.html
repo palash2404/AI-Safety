@@ -17,9 +17,15 @@ layout: default
       {% for fact in p.facts %}{% if fact != "" %}<li>{{ fact | escape }}</li>{% endif %}{% endfor %}
     </ul>
     {% endif %}
-    <div class="program-cta">
-      {% if p.apply_link and p.apply_link != "" %}
+    <div class="program-cta" id="join">
+      {% if p.cta_links.size > 0 %}
+      {% for l in p.cta_links %}{% assign first = l.url | slice: 0 %}<a href="{% if first == '/' %}{{ l.url | relative_url | escape }}{% else %}{{ l.url | escape }}{% endif %}"{% if first != '/' %} target="_blank" rel="noopener noreferrer"{% endif %} class="btn {% if forloop.first %}btn-primary{% else %}btn-outline{% endif %} btn-lg">{{ l.label | escape }}</a>{% endfor %}
+      {% if p.cta_note and p.cta_note != "" %}<p class="closed-note">{{ p.cta_note | escape }}</p>{% endif %}
+      {% elsif p.apply_link and p.apply_link != "" %}
       <a href="{{ p.apply_link | escape }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">{{ p.apply_label | default: "Apply now" | escape }}</a>
+      {% elsif p.alternatives.size > 0 %}
+      {% if p.closed_note and p.closed_note != "" %}<p class="closed-note closed-note-lead">{{ p.closed_note | escape }}</p>{% endif %}
+      {% for l in p.alternatives %}{% assign first = l.url | slice: 0 %}<a href="{% if first == '/' %}{{ l.url | relative_url | escape }}{% else %}{{ l.url | escape }}{% endif %}"{% if first != '/' %} target="_blank" rel="noopener noreferrer"{% endif %} class="btn {% if forloop.first %}btn-primary{% else %}btn-outline{% endif %} btn-lg">{{ l.label | escape }}</a>{% endfor %}
       {% else %}
       <a href="{{ site.whatsapp }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Get notified</a>
       {% if p.closed_note and p.closed_note != "" %}<p class="closed-note">{{ p.closed_note | escape }}</p>{% endif %}

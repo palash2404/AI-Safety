@@ -353,3 +353,8 @@ h3 { letter-spacing: -0.01em; }
 .feature-video-channel { color: var(--soft-green); }
 .resource-preview { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
 .partner-badge { color: var(--soft-green); }
+.speaker-link { background: var(--glass); border: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px var(--hair); }
+.speaker-from { color: var(--soft-green); }
+.speaker-photo { box-shadow: 0 0 0 3px var(--ink), 0 0 0 4px rgba(155, 197, 141, 0.35); }
+@media (hover: hover) and (pointer: fine) { a.speaker-link:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(155, 197, 141, 0.45); } }
+.speaker-events a { color: var(--soft-green); background: rgba(255, 255, 255, 0.04); border-color: var(--hair); }

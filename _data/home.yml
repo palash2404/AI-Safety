@@ -19,11 +19,11 @@ mission: To foster interdisciplinary exchange, education, and research addressin
 
 programs:
   title: Go deeper into AI safety.
-  intro: Start with the fundamentals in our weekly Introductory Fellowship, join one of our weekly Reading Groups on AI Safety and AI Security, or spend a weekend going hands-on at our AI Safety Bootcamp.
+  intro: Drop by one of our weekly Reading Groups on AI Safety and AI Security, or spend a weekend going hands-on at our AI Safety Bootcamp. Applications for this round of the Introductory Fellowship are closed.
   items:
     - name: Introductory Fellowship
       program: introductory
-      tag: Weekly
+      tag: Applications closed
       summary: Learn the fundamentals of AI Safety and Governance through a weekly reading and discussion group.
       points:
         - lead: "Explore the key challenges:"
@@ -36,7 +36,7 @@ programs:
     - name: Reading Groups
       program: reading
       tag: Weekly
-      summary: Two weekly reading groups on AI Safety and AI Security, starting on 16 November. Join one or both, with one interest form, or just drop by.
+      summary: Two weekly reading groups on AI Safety and AI Security, starting on 16 November. No registration needed, just join the WhatsApp group and drop by.
       points:
         - lead: "AI Security:"
           text: Mondays, 17:00–19:00 in E1.7, Room 0.08, led by Esha Afzal
@@ -77,7 +77,7 @@ security:
   activities:
     - name: AI Security Reading Group
       tag: Weekly
-      text: A weekly reading group on Mondays, 17:00–19:00 in E1.7, Room 0.08, starting on 16 November, on problems like jailbreaks, data poisoning, model stealing and the security of LLM agents. It shares one interest form with the AI Safety Reading Group, on the Reading Groups page.
+      text: A weekly reading group on Mondays, 17:00–19:00 in E1.7, Room 0.08, starting on 16 November, on problems like jailbreaks, data poisoning, model stealing and the security of LLM agents. No registration needed, just join the WhatsApp group on the Reading Groups page and drop by.
     - name: AI Security Afternoon
       tag: Once a semester
       text: A half-day event with invited talks from people working on AI security professionally, plus time for students to connect and ask questions.
