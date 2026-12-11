@@ -2,18 +2,18 @@
 live: true  # false = hidden from the website (the page and all links to it), but kept here
 featured: true  # true = shown in the "Happening now" cards at the top of the homepage
 name: AI Safety Bootcamp
-tag: Applications open
+tag: Register your interest
 tagline: One weekend to get hands-on with AI safety and AI security.
-intro: A weekend-long, mostly technical bootcamp at Saarland University in January 2027 for students and researchers in Saarland and nearby. You leave with a project idea and a mentor. Applications are open now.
+intro: A weekend-long, mostly technical bootcamp at Saarland University in January 2027 for students and researchers in Saarland and nearby. You leave with a project idea and a mentor. Register your interest now to hear first when applications open.
 summary: A weekend-long, mostly technical bootcamp covering AI safety and AI security, ending with your own project proposal and a mentor.
 facts:
   - January 2027, exact weekend to be announced
-  - Applications open now
+  - Register your interest now
   - Friday to Sunday
   - Saarland University
   - Lunch and dinner provided
 apply_link: "https://forms.gle/6H8XJA4vomr9qjSh9"
-apply_label: Apply now
+apply_label: Register interest
 closed_note: Applications are not open yet. Join our WhatsApp community to hear first when the application form goes out.
 
 about_title: Why a bootcamp?
@@ -27,7 +27,7 @@ about: |
 details:
   - title: When and where
     text: |
-      - **Apply:** [fill in the application form](https://forms.gle/6H8XJA4vomr9qjSh9)
+      - **Register interest:** [fill in the short interest form](https://forms.gle/6H8XJA4vomr9qjSh9)
       - **When:** a weekend in January 2027, Friday to Sunday. The exact weekend will be announced.
       - **Hours:** roughly 09:00 to 21:00 each day
       - **Where:** Saarland University. Rooms will be announced.
@@ -168,7 +168,7 @@ faqs:
       The bootcamp is mostly technical, so some programming or machine learning background helps. The most technical parts, the deep dives and live coding, are optional, and there is always an alternative session at the same time.
   - question: When can I apply?
     answer: |
-      Now. [Fill in the application form](https://forms.gle/6H8XJA4vomr9qjSh9). Places are limited, so apply early. If more people apply than we have room for, we select participants and let everyone know.
+      The application form will be out soon. [Register your interest](https://forms.gle/6H8XJA4vomr9qjSh9) now and we will send it to you first. Places are limited, so if more people apply than we have room for, we select participants and let everyone know.
   - question: Does it cost anything?
     answer: |
       No, the bootcamp is free. Lunch and dinner are provided each day, along with coffee and snacks.
