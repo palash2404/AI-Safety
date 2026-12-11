@@ -23,4 +23,10 @@ upcoming:
     date: 2027-01-01
     date_tba: true
     details: A weekend in January, Friday to Sunday · Saarland University · exact dates to be announced
+    location: Saarland University
     link: "/bootcamp/"
+    banner_link: "https://forms.gle/6H8XJA4vomr9qjSh9"
+    link_label: Register interest
+    feature_until: 2027-01-24
+    subtitle: One weekend to get hands-on with AI safety and AI security.
+    summary: A mostly technical weekend, Friday to Sunday, for students and researchers in Saarland and nearby. Core sessions for everyone, optional deep dives and live coding, and you leave with your own project proposal and a mentor. Lunch and dinner are provided.

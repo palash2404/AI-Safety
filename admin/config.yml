@@ -197,6 +197,7 @@ collections:
               - { label: Address (for calendars), name: location, widget: string, required: false, hint: "e.g. E1.7, Room 0.08, Saarland University" }
               - { label: Sign-up or info link, name: link, widget: string, required: false, pattern: ['^(https://|/)', 'Must start with https:// (or / for a page on this site)'] }
               - { label: Sign-up button text, name: link_label, widget: string, required: false, hint: "e.g. Sign up on Luma. Used on the big homepage banner." }
+              - { label: Button link (banner), name: banner_link, widget: string, required: false, hint: "Optional. Where the banner button goes, e.g. an application form. The sign-up or info link above then becomes a Find out more link. Leave empty to use the link above.", pattern: ['^(https://|/)', 'Must start with https:// (or / for a page on this site)'] }
               - { label: Show as a big banner on the homepage until, name: feature_until, widget: datetime, type: date, format: YYYY-MM-DD, required: false, hint: "The banner sits above the Happening now cards and disappears after this day. Leave empty for a normal event." }
               - { label: Subtitle (banner), name: subtitle, widget: string, required: false }
               - { label: Short description (banner), name: summary, widget: text, required: false }
