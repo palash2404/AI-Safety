@@ -1,9 +1,9 @@
 {% comment %}
   "Happening now" cards at the top of the homepage: every program with
   "Show in Happening now" turned on in the editor, side by side
-  (Reading Groups, then the fellowship, then the bootcamp).
+  (the bootcamp, then Reading Groups, then the fellowships).
 {% endcomment %}
-{% assign now_keys = "reading,introductory,bootcamp,advanced" | split: "," %}
+{% assign now_keys = "bootcamp,reading,introductory,advanced" | split: "," %}
 {% assign now_count = 0 %}
 {% capture now_items %}
 {% for key in now_keys %}

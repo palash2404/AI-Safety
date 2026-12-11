@@ -270,9 +270,11 @@ h3 { letter-spacing: -0.01em; }
 .feature-facts div { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hair); }
 .feature-facts dt { color: var(--soft-green); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; padding-top: 2px; }
 .feature-facts dd { margin: 0; color: var(--text); }
+.feature-card--solo { grid-template-columns: minmax(0, 1fr); padding: 36px 40px; }
+.feature-card--solo .feature-facts { max-width: 60ch; }
 .feature-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; margin-top: 8px; }
 @media (max-width: 900px) {
-  .feature-card { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 20px; }
+  .feature-card, .feature-card--solo { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 20px; }
   .feature-poster { max-width: 360px; }
   .feature-speakers { grid-template-columns: minmax(0, 1fr); }
 }

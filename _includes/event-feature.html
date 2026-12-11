@@ -10,14 +10,14 @@
 {% assign until = event.feature_until | date: "%Y%m%d" | plus: 0 %}
 {% if until < today %}{% continue %}{% endif %}
 <section class="feature wrap" aria-labelledby="feature-title-{{ forloop.index }}" data-until="{{ event.feature_until | date: '%Y-%m-%d' }}">
-  <div class="feature-card">
+  <div class="feature-card{% if event.poster == nil or event.poster == "" %} feature-card--solo{% endif %}">
     {% if event.poster and event.poster != "" %}
     <a class="feature-poster" href="{{ event.poster | relative_url }}" target="_blank" rel="noopener">
       <img src="{{ event.poster | relative_url }}" alt="{{ event.poster_alt | default: event.title | escape }}" width="848" height="1200">
     </a>
     {% endif %}
     <div class="feature-body">
-      <p class="now-eyebrow"><span class="now-dot" aria-hidden="true"></span>Upcoming event · {{ event.date | date: "%A, %-d %B" }}</p>
+      <p class="now-eyebrow"><span class="now-dot" aria-hidden="true"></span>{% if event.date_tba %}Coming up · {{ event.date | date: "%B %Y" }}{% else %}Upcoming event · {{ event.date | date: "%A, %-d %B" }}{% endif %}</p>
       <h2 id="feature-title-{{ forloop.index }}">{{ event.title | escape }}</h2>
       {% if event.subtitle and event.subtitle != "" %}<p class="feature-subtitle">{{ event.subtitle | escape }}</p>{% endif %}
       {% if event.summary and event.summary != "" %}<p class="feature-summary">{{ event.summary | escape }}</p>{% endif %}
@@ -27,11 +27,13 @@
       </ul>
       {% endif %}
       <dl class="feature-facts">
-        <div><dt>When</dt><dd>{{ event.date | date: "%A, %-d %B %Y" }}{% if event.start_time and event.start_time != "" %}, {{ event.start_time }}{% if event.end_time and event.end_time != "" %} to {{ event.end_time }}{% endif %}{% endif %}</dd></div>
+        <div><dt>When</dt><dd>{% if event.date_tba %}{{ event.date | date: "%B %Y" }}, exact dates to be announced{% else %}{{ event.date | date: "%A, %-d %B %Y" }}{% if event.start_time and event.start_time != "" %}, {{ event.start_time }}{% if event.end_time and event.end_time != "" %} to {{ event.end_time }}{% endif %}{% endif %}{% endif %}</dd></div>
         {% if event.location and event.location != "" %}<div><dt>Where</dt><dd>{{ event.location | escape }}</dd></div>{% endif %}
       </dl>
       <div class="feature-actions">
-        {% if event.link and event.link != "" %}<a class="btn btn-primary btn-lg" href="{{ event.link | escape }}"{% if event.link contains "://" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ event.link_label | default: "Sign up" | escape }}</a>{% endif %}
+        {% assign button_link = event.banner_link | default: event.link %}
+        {% if button_link and button_link != "" %}<a class="btn btn-primary btn-lg" href="{{ button_link | escape }}"{% if button_link contains "://" %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ event.link_label | default: "Sign up" | escape }}</a>{% endif %}
+        {% if event.banner_link and event.banner_link != "" and event.link and event.link != "" %}<a class="now-more" href="{{ event.link | escape }}"{% if event.link contains "://" %} target="_blank" rel="noopener noreferrer"{% endif %}>Find out more →</a>{% endif %}
         {% if event.start_time and event.start_time != "" and event.end_time and event.end_time != "" %}<a class="now-more" href="{{ '/calendar.ics' | relative_url }}">Add to your calendar →</a>{% endif %}
       </div>
     </div>

@@ -2,12 +2,13 @@
 live: true  # false = hidden from the website (the page and all links to it), but kept here
 featured: true  # true = shown in the "Happening now" cards at the top of the homepage
 name: AI Safety Bootcamp
-tag: January 2027
+tag: Applications open
 tagline: One weekend to get hands-on with AI safety and AI security.
-intro: A weekend-long, mostly technical bootcamp at Saarland University for students and researchers in Saarland and nearby. You leave with a project idea and a mentor.
+intro: A weekend-long, mostly technical bootcamp at Saarland University in January 2027 for students and researchers in Saarland and nearby. You leave with a project idea and a mentor. Applications are open now.
 summary: A weekend-long, mostly technical bootcamp covering AI safety and AI security, ending with your own project proposal and a mentor.
 facts:
   - January 2027, exact weekend to be announced
+  - Applications open now
   - Friday to Sunday
   - Saarland University
   - Lunch and dinner provided
@@ -167,10 +168,10 @@ faqs:
       The bootcamp is mostly technical, so some programming or machine learning background helps. The most technical parts, the deep dives and live coding, are optional, and there is always an alternative session at the same time.
   - question: When can I apply?
     answer: |
-      The application form is not out yet. Join our WhatsApp community and you will hear as soon as it opens.
+      Now. [Fill in the application form](https://forms.gle/6H8XJA4vomr9qjSh9). Places are limited, so apply early. If more people apply than we have room for, we select participants and let everyone know.
   - question: Does it cost anything?
     answer: |
-      Lunch and dinner are provided each day, along with coffee and snacks. We will share any further details together with the application form.
+      No, the bootcamp is free. Lunch and dinner are provided each day, along with coffee and snacks.
   - question: What happens after the weekend?
     answer: |
       You leave with a project proposal and a mentor. The organisers follow up with you afterwards, help with funding applications if your project needs them, and invite you to our reading groups and events.
