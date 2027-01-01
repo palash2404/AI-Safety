@@ -13,4 +13,4 @@ gallery:
   - { image: /assets/uploads/events/2026-11-aixepistemics-sprint/4-organiser.jpg, alt: "An organiser at work, with snacks and drinks set out for participants." }
   - { image: /assets/uploads/events/2026-11-aixepistemics-sprint/5-welcome.jpg, alt: "The room on the first morning, with the welcome slide on the screen." }
 ---
-The sprint ran from 13 to 15 November, with teams around the world working on AI and epistemics. Our hub was in Room 0.08 of building E1 7, open from morning to evening each day, with snacks and drinks for everyone working on site.
+The sprint ran from 13 to 15 November, with teams around the world working on AI and epistemics. Our hub was in Room 0.08 of building E1 7, open from morning to evening each day, with snacks and drinks for everyone working on site. 29 people signed up from Saarbrücken, and our hub submitted three projects.
