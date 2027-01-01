@@ -10,7 +10,7 @@ facts:
   - Starts in the third week of November
   - 10 weeks
   - About 4 hours per week
-  - In person in Saarbrücken
+  - In person in Saarbrücken or online
   - No prior experience needed
 apply_link: ""
 apply_label: Apply now
@@ -23,7 +23,7 @@ about_title: Why join the fellowship?
 about: |
   AI is transforming every aspect of society, from healthcare to governance. Ensuring these systems act safely and align with human values remains one of the most important challenges of our time.
 
-  This 10-week Introductory Fellowship helps you understand the key problems, approaches, and open questions in AI Safety, and gives you the chance to engage in lively, in-person discussions with an interdisciplinary community of peers.
+  This 10-week Introductory Fellowship helps you understand the key problems, approaches, and open questions in AI Safety, and gives you the chance to engage in lively discussions with an interdisciplinary community of peers.
 
 details:
   - title: Key dates
@@ -42,7 +42,7 @@ details:
     text: |
       The fellowship is designed to build strong foundations in AI Safety through consistent engagement. We therefore expect fellows to commit **around 4 hours per week**:
 
-      - 2 hours attending the in-person reading and discussion session in Saarbrücken
+      - 2 hours attending the reading and discussion session, in Saarbrücken or online
       - 1–2 hours for independent reading and reflection on the weekly materials
 
       Cohorts meet weekly, and we aim to choose a schedule that suits as many participants as possible. You may miss a maximum of two sessions over the 10-week period.
@@ -53,7 +53,7 @@ offers:
     text: |
       Building your understanding of AI progress, risks, and safety challenges can feel overwhelming at first. Our fellowship provides a guided and structured way to build these foundations.
 
-      In weekly in-person sessions, you will explore key ideas from the [AI Safety Atlas](https://ai-safety-atlas.com/chapters) through discussion, activities, and reflection. Each week focuses on one chapter, covering topics such as alignment, goal misgeneralization, oversight, and governance.
+      In weekly sessions, you will explore key ideas from the [AI Safety Atlas](https://ai-safety-atlas.com/chapters) through discussion, activities, and reflection. Each week focuses on one chapter, covering topics such as alignment, goal misgeneralization, oversight, and governance.
 
       You'll leave with a clear picture of the landscape of AI Safety, the main problem areas, promising research directions, and practical pathways for contribution.
   - title: Benefit from a supportive community
@@ -112,7 +112,7 @@ faqs:
       No. While it's beneficial, we don't expect you to have prior knowledge — our sessions will provide it. However, we do expect a genuine interest in making AI safe and beneficial for everyone.
   - question: How is the fellowship structured?
     answer: |-
-      It's a **10-week program** with one 2-hour in-person discussion each week in Saarbrücken. Each session covers a new topic from the AI Safety Atlas. You'll also have 1–2 hours of optional reading or reflection between meetings.
+      It's a **10-week program** with one 2-hour discussion each week, in Saarbrücken or online. Each session covers a new topic from the AI Safety Atlas. You'll also have 1–2 hours of optional reading or reflection between meetings.
   - question: Do I get ECTS for this fellowship?
     answer: |-
       No — we are an independent organisation aiming to provide a pipeline for people into impactful AI safety or governance work. However, you will receive a certificate from us when you successfully complete the program.
